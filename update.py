@@ -36,6 +36,10 @@ NOW_ISO = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/124.0 Safari/537.36 artist-calls-bot")
 
+# Changer ce numéro quand les règles de tri changent : les appels gardés des
+# jours précédents sont alors oubliés et recalculés avec les nouvelles règles.
+FILTER_VERSION = 2
+
 # Appels sans date limite lisible : gardés au maximum ce nombre de jours
 KEEP_UNDATED_DAYS = 60
 
@@ -314,7 +318,11 @@ SOURCES = [
 def load_previous():
     if OUT_JSON.exists():
         try:
-            return {i["id"]: i for i in json.loads(OUT_JSON.read_text("utf-8"))["items"]}
+            prev = json.loads(OUT_JSON.read_text("utf-8"))
+            items = {i["id"]: i for i in prev["items"]}
+            if prev.get("filterVersion") != FILTER_VERSION:
+                items = {k: v for k, v in items.items() if v.get("curated")}
+            return items
         except Exception:
             pass
     return {}
@@ -455,7 +463,8 @@ def main():
     items = dedupe(items)
     items.sort(key=lambda i: (i.get("deadline") or "9999", -i.get("score", 0)))
 
-    payload = {"updated": NOW_ISO, "sources": status, "items": items}
+    payload = {"updated": NOW_ISO, "filterVersion": FILTER_VERSION,
+               "sources": status, "items": items}
     DOCS.mkdir(exist_ok=True)
     OUT_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=1), "utf-8")
     OUT_JS.write_text("window.CALLS_DATA = " + json.dumps(payload, ensure_ascii=False) + ";\n", "utf-8")
