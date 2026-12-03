@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T09:07:57+00:00",
- "filterVersion": 2,
+ "updated": "2026-12-03T09:09:58+00:00",
+ "filterVersion": 3,
  "sources": [
   {
    "name": "Liste de référence : 9/10 pages officielles relues",
@@ -19,7 +19,7 @@
    "name": "On the Move",
    "url": "https://on-the-move.org/news",
    "ok": true,
-   "count": 1
+   "count": 0
   }
  ],
  "items": [
@@ -78,22 +78,6 @@
    "curated": true,
    "flags": [],
    "score": 20,
-   "firstSeen": "2026-12-03"
-  },
-  {
-   "id": "c42a23633543",
-   "title": "Espacio mnwal residency palestinian artists living palestine chile",
-   "url": "https://on-the-move.org/news/espacio-mnwal-residency-palestinian-artists-living-palestine-chile",
-   "source": "On the Move",
-   "deadline": "2026-12-30",
-   "summary": "Espacio MNWAL (Chile), in collaboration with Wonder Cabinet and Darat Nada Atrash, invites Palestinian artists and artists of Palestinian descent who currently live in Palestine and occupied Palestinian territory to apply for an artistic residency in the Patronato neighbourhood of Santiago, Chile, from 15 March – 15…",
-   "level": "auto",
-   "type": "residency",
-   "disciplines": [
-    "painting"
-   ],
-   "flags": [],
-   "score": 1,
    "firstSeen": "2026-12-03"
   },
   {
