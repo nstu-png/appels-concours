@@ -38,7 +38,7 @@ UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
 
 # Changer ce numéro quand les règles de tri changent : les appels gardés des
 # jours précédents sont alors oubliés et recalculés avec les nouvelles règles.
-FILTER_VERSION = 2
+FILTER_VERSION = 3
 
 # Appels sans date limite lisible : gardés au maximum ce nombre de jours
 KEEP_UNDATED_DAYS = 60
@@ -264,9 +264,9 @@ def src_on_the_move():
         if not it:
             continue
         explicit = R_STRICT.search(f"{it['title']} {strip_tags(body)}")
+        if it["type"] == "residency":   # résidences : hors périmètre ici
+            continue
         if it["type"] == "prize" or explicit:
-            if it["type"] == "residency" and not explicit:
-                continue
             out.append(it)
     return out
 
