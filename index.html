@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appels à candidatures · Dominique de Bellefroid</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --linen:#f5f0e6; --paper:#fffdf8; --ink:#2a2521; --muted:#7d746b; --line:#e3dacb;
+    --terra:#b4532a; --terra-soft:#f4e2d7; --indigo:#2f4b6e; --indigo-soft:#e1e8f1;
+    --olive:#5d6b3a; --olive-soft:#e7ebda; --warn:#9a6a00; --warn-soft:#fbefcf;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--linen);color:var(--ink);
+    font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    background-image:
+      repeating-linear-gradient(0deg,rgba(120,100,70,.035) 0 1px,transparent 1px 3px),
+      repeating-linear-gradient(90deg,rgba(120,100,70,.03) 0 1px,transparent 1px 4px);}
+  a{color:var(--indigo)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{padding:34px 0 18px}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:40px;line-height:1.05;margin:0}
+  h1 em{font-style:italic;font-weight:500;color:var(--terra)}
+  .sub{color:var(--muted);margin:8px 0 0;max-width:620px}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper)}
+  .lang button{border:0;background:none;padding:7px 14px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer}
+  .lang button.on{background:var(--ink);color:#fff}
+  nav.tabs{display:flex;gap:4px;margin-top:22px;border-bottom:1px solid var(--line)}
+  nav.tabs button{border:0;background:none;font:inherit;font-weight:500;padding:10px 14px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+  nav.tabs button.on{color:var(--ink);border-color:var(--terra)}
+  nav.tabs .count{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:var(--terra-soft);color:var(--terra);font-size:12px;text-align:center}
+  main{padding:20px 0 60px}
+  .panel{display:none}.panel.on{display:block}
+
+  .filters{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;display:grid;gap:12px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .row .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);min-width:92px}
+  input[type=search],input[type=text],input[type=url],input[type=date],select,textarea{
+    font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+  input[type=search]{flex:1;min-width:200px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--muted)}
+  .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  label.check{display:flex;gap:7px;align-items:center;font-size:13.5px;color:var(--muted);cursor:pointer}
+  .stats{display:flex;gap:18px;flex-wrap:wrap;margin:16px 2px 6px;color:var(--muted);font-size:13.5px}
+  .stats b{color:var(--ink);font-weight:600}
+
+  .list{display:grid;gap:12px;margin-top:10px}
+  .card{display:grid;grid-template-columns:96px 1fr;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .card.dim{opacity:.62}
+  .when{background:#efe7d9;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 6px;text-align:center;border-right:1px solid var(--line)}
+  .when .d{font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;font-weight:600;line-height:1}
+  .when .m{font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .when .left{margin-top:8px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:#fff;color:var(--muted)}
+  .when.soon{background:var(--terra-soft)} .when.soon .left{color:var(--terra)}
+  .when.none .d{font-size:20px;color:var(--muted)}
+  .body{padding:14px 16px 14px}
+  .badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+  .b{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:#f0ebe2;color:var(--muted)}
+  .b.prize{background:var(--terra-soft);color:var(--terra)}
+  .b.exhibition{background:var(--indigo-soft);color:var(--indigo)}
+  .b.residency{background:#eee;color:#666}
+  .b.textile,.b.painting{background:var(--olive-soft);color:var(--olive)}
+  .b.new{background:var(--ink);color:#fff}
+  .b.ver{background:#fff;border:1px solid var(--olive);color:var(--olive)}
+  .b.warn{background:var(--warn-soft);color:var(--warn)}
+  .b.lv-reference{background:#2a2521;color:#f3d9a4}
+  .b.lv-solid{background:var(--indigo);color:#fff}
+  .b.lv-visibility{background:#fff;border:1px solid var(--line);color:var(--muted)}
+  .b.lv-auto{background:#fff;border:1px dashed var(--muted);color:var(--muted)}
+  .b.upd{background:var(--terra);color:#fff}
+  .sect{margin:26px 2px 4px;font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:600}
+  .sect small{display:block;font-family:Inter,sans-serif;font-size:13px;font-weight:400;color:var(--muted)}
+  .autodl{margin-top:8px;font-size:13px;color:var(--terra);font-weight:500}
+  h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;font-weight:600;line-height:1.2;margin:2px 0 4px}
+  h3 a{color:inherit;text-decoration:none} h3 a:hover{text-decoration:underline}
+  .src{font-size:12.5px;color:var(--muted)}
+  .txt{margin:8px 0 0;font-size:14px}
+  .txt .orig{display:block;font-size:11.5px;color:var(--muted);margin-bottom:2px;font-style:italic}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .btn{font:inherit;font-size:13.5px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:7px 12px;cursor:pointer;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+  .btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+  .btn:hover{border-color:var(--ink)}
+  select.status{font-size:13.5px;padding:7px 10px}
+  select.status.set{border-color:var(--terra);color:var(--terra);font-weight:600}
+  textarea{width:100%;min-height:64px;margin-top:10px;resize:vertical;font-size:14px}
+  .empty{padding:40px 20px;text-align:center;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:var(--radius)}
+
+  .track h2,.about h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;margin:22px 0 8px}
+  .group h4{margin:18px 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .mini{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+  .mini .t{font-weight:500}.mini .s{font-size:12.5px;color:var(--muted)}
+  form.add{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:grid;gap:10px;grid-template-columns:1fr 1fr}
+  form.add .full{grid-column:1/-1}
+  form.add label{display:grid;gap:4px;font-size:12.5px;color:var(--muted)}
+  .about p,.about li{max-width:720px}
+  .srcs{display:grid;gap:6px;margin:10px 0}
+  .srcs div{display:flex;gap:10px;align-items:center;font-size:14px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--olive);flex:none}.dot.ko{background:var(--terra)}
+  footer{color:var(--muted);font-size:12.5px;padding:24px 0 40px;border-top:1px solid var(--line)}
+  @media (max-width:640px){
+    h1{font-size:32px}
+    .card{grid-template-columns:72px 1fr}
+    .when .d{font-size:26px}
+    form.add{grid-template-columns:1fr}
+    .row .lbl{min-width:100%}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top">
+      <div>
+        <h1 data-i18n-html="title"></h1>
+        <p class="sub" data-i18n="subtitle"></p>
+      </div>
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <button data-lang="fr">FR</button><button data-lang="en">EN</button>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button data-tab="calls" class="on"><span data-i18n="tabCalls"></span></button>
+      <button data-tab="track"><span data-i18n="tabTrack"></span><span class="count" id="trackCount">0</span></button>
+      <button data-tab="about"><span data-i18n="tabAbout"></span></button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- APPELS -->
+    <section class="panel on" id="p-calls">
+      <div class="filters">
+        <div class="row">
+          <input type="search" id="q" data-i18n-ph="search">
+          <select id="sort">
+            <option value="deadline" data-i18n="sortDeadline"></option>
+            <option value="score" data-i18n="sortScore"></option>
+            <option value="new" data-i18n="sortNew"></option>
+          </select>
+        </div>
+        <div class="row"><span class="lbl" data-i18n="lblType"></span>
+          <button class="chip" data-type="prize"></button>
+          <button class="chip" data-type="exhibition"></button>
+          <button class="chip" data-type="residency"></button>
+          <button class="chip" data-type="other"></button>
+        </div>
+        <div class="row"><span class="lbl" data-i18n="lblLevel"></span>
+          <button class="chip" data-level="reference"></button>
+          <button class="chip" data-level="solid"></button>
+          <button class="chip" data-level="visibility"></button>
+          <button class="chip" data-level="auto"></button>
+        </div>
+        <div class="row"><span class="lbl" data-i18n="lblDisc"></span>
+          <button class="chip" data-disc="painting"></button>
+          <button class="chip" data-disc="textile"></button>
+        </div>
+        <div class="row">
+          <label class="check"><input type="checkbox" id="hideIgnored" checked> <span data-i18n="hideIgnored"></span></label>
+          <label class="check"><input type="checkbox" id="hideFlagged"> <span data-i18n="hideFlagged"></span></label>
+          <label class="check"><input type="checkbox" id="onlyNew"> <span data-i18n="onlyNew"></span></label>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="list" id="list"></div>
+    </section>
+
+    <!-- MON SUIVI -->
+    <section class="panel track" id="p-track">
+      <div id="trackGroups"></div>
+      <h2 data-i18n="addTitle"></h2>
+      <form class="add" id="addForm">
+        <label class="full"><span data-i18n="fTitle"></span><input type="text" name="title" required></label>
+        <label class="full"><span data-i18n="fUrl"></span><input type="url" name="url" placeholder="https://"></label>
+        <label><span data-i18n="fDeadline"></span><input type="date" name="deadline"></label>
+        <label><span data-i18n="fType"></span>
+          <select name="type">
+            <option value="prize" data-i18n="t_prize"></option>
+            <option value="exhibition" data-i18n="t_exhibition"></option>
+            <option value="residency" data-i18n="t_residency"></option>
+            <option value="other" data-i18n="t_other"></option>
+          </select></label>
+        <label class="full"><span data-i18n="fNote"></span><textarea name="note"></textarea></label>
+        <div class="full"><button class="btn primary" type="submit" data-i18n="fAdd"></button></div>
+      </form>
+      <h2 data-i18n="backupTitle"></h2>
+      <p data-i18n="backupText"></p>
+      <div class="actions">
+        <button class="btn" id="exportBtn" data-i18n="export"></button>
+        <label class="btn"><span data-i18n="import"></span><input type="file" id="importFile" accept="application/json" hidden></label>
+      </div>
+    </section>
+
+    <!-- À PROPOS -->
+    <section class="panel about" id="p-about">
+      <h2 data-i18n="aboutTitle"></h2>
+      <p data-i18n="about1"></p>
+      <p data-i18n="about2"></p>
+      <p data-i18n-html="about3"></p>
+      <h2 data-i18n="srcTitle"></h2>
+      <div class="srcs" id="srcs"></div>
+      <p class="src" id="updated"></p>
+    </section>
+  </main>
+
+  <footer data-i18n="footer"></footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+"use strict";
+
+/* ------------------------------------------------------------ textes */
+const T = {
+  fr:{
+    title:"Appels &amp; <em>concours</em>",
+    subtitle:"Dominique de Bellefroid · Concours, prix et expositions sur candidature pour la peinture et l'art textile, mis à jour chaque jour.",
+    tabCalls:"Appels", tabTrack:"Mon suivi", tabAbout:"À propos",
+    search:"Rechercher (mot, pays, organisateur…)",
+    sortDeadline:"Trier par date limite", sortScore:"Trier par pertinence", sortNew:"Les plus récents d'abord",
+    lblType:"Type", lblDisc:"Discipline", lblLevel:"Niveau",
+    l_reference:"Référence", l_solid:"Solide", l_visibility:"Visibilité", l_auto:"Veille auto",
+    sectWatch:"À surveiller", sectWatchSub:"Grands rendez-vous dont la prochaine édition n'est pas encore annoncée. Le robot relit leur page officielle chaque jour.",
+    autoDl:d=>`Date repérée automatiquement sur la page officielle : ${d} (à vérifier)`,
+    pageUpd:"Page officielle modifiée", closedNote:"Dernière édition close, prochaine à surveiller",
+    t_prize:"Concours & prix", t_exhibition:"Expositions", t_residency:"Résidences", t_other:"Autres",
+    d_painting:"Peinture", d_textile:"Textile",
+    hideIgnored:"Masquer « Pas pour moi »", hideFlagged:"Masquer les éligibilités douteuses", onlyNew:"Nouveaux (7 derniers jours)",
+    stCount:n=>`<b>${n}</b> appel${n>1?"s":""} affiché${n>1?"s":""}`,
+    stSoon:n=>`<b>${n}</b> se termine${n>1?"nt":""} dans les 14 jours`,
+    stNew:n=>`<b>${n}</b> nouveau${n>1?"x":""} cette semaine`,
+    noDate:"Pas encore annoncée", days:n=>n===0?"Aujourd'hui":(n===1?"Demain":`J-${n}`),
+    isNew:"Nouveau", verified:"Sélection vérifiée", fAge:"Limite d'âge ?", fLocal:"Réservé à un pays ?",
+    orig:"Extrait de la source, langue d'origine",
+    open:"Voir l'appel", cal:"Ajouter à l'agenda", notes:"Notes", src:"Source : ", verifiedOn:d=>`vérifié le ${d}`,
+    s_none:"Statut…", s_interested:"Intéressée", s_preparing:"Dossier en cours", s_sent:"Envoyé",
+    s_accepted:"Retenue", s_rejected:"Non retenue", s_ignored:"Pas pour moi",
+    empty:"Aucun appel ne correspond à ces filtres.",
+    trackEmpty:"Rien pour l'instant. Dans l'onglet « Appels », choisissez un statut sur un appel pour le retrouver ici.",
+    mine:"Ajouté par moi",
+    addTitle:"Ajouter un appel trouvé ailleurs",
+    fTitle:"Intitulé", fUrl:"Lien", fDeadline:"Date limite", fType:"Type", fNote:"Notes", fAdd:"Ajouter à mon suivi",
+    del:"Retirer",
+    backupTitle:"Sauvegarde",
+    backupText:"Le suivi (statuts, notes, appels ajoutés) est enregistré dans ce navigateur. Pour le garder en sécurité ou le passer sur un autre ordinateur, exportez le fichier puis importez-le de l'autre côté.",
+    export:"Exporter mon suivi", import:"Importer un suivi",
+    imported:"Suivi importé.", importErr:"Fichier non reconnu.",
+    aboutTitle:"Comment ça marche",
+    about1:"La liste repose d'abord sur une sélection de grands rendez-vous (prix, biennales, salons) classés par niveau : Référence, Solide, Visibilité. Chaque matin, un robot relit leur page officielle pour repérer une nouvelle date, et consulte deux sources sérieuses (European Textile Network et On the Move) pour signaler d'autres appels en peinture ou textile, marqués « Veille auto ».",
+    about2:"Le tri est automatique, à partir de mots-clés : il peut laisser passer un appel hors sujet ou en écarter un bon. Les badges « Limite d'âge ? » et « Réservé à un pays ? » signalent un doute, à vérifier dans le règlement. Les appels marqués « Sélection vérifiée » ont été contrôlés à la main à la date indiquée.",
+    about3:"<b>Avant de candidater, lisez toujours le règlement officiel</b> (dates, frais d'inscription, conditions, droits sur les œuvres) sur le site de l'organisateur.",
+    srcTitle:"Sources consultées",
+    srcOk:n=>`${n} appel${n>1?"s":""} retenu${n>1?"s":""} au dernier passage`, srcKo:"indisponible au dernier passage",
+    curatedSrc:"Sélection vérifiée à la main",
+    updated:d=>`Dernière mise à jour : ${d}`,
+    footer:"Outil personnel de veille. Les informations proviennent des sites cités et doivent être vérifiées auprès des organisateurs.",
+    noData:"Les données ne sont pas encore disponibles. Revenez après la première mise à jour."
+  },
+  en:{
+    title:"Open calls &amp; <em>prizes</em>",
+    subtitle:"Dominique de Bellefroid · Competitions, prizes and juried exhibitions for painting and textile art, updated daily.",
+    tabCalls:"Calls", tabTrack:"My tracking", tabAbout:"About",
+    search:"Search (word, country, organiser…)",
+    sortDeadline:"Sort by deadline", sortScore:"Sort by relevance", sortNew:"Newest first",
+    lblType:"Type", lblDisc:"Discipline", lblLevel:"Level",
+    l_reference:"Reference", l_solid:"Solid", l_visibility:"Visibility", l_auto:"Auto watch",
+    sectWatch:"To watch", sectWatchSub:"Major events whose next edition is not announced yet. The robot rereads their official page every day.",
+    autoDl:d=>`Date spotted automatically on the official page: ${d} (to check)`,
+    pageUpd:"Official page updated", closedNote:"Last edition closed, next one to watch",
+    t_prize:"Competitions & prizes", t_exhibition:"Exhibitions", t_residency:"Residencies", t_other:"Other",
+    d_painting:"Painting", d_textile:"Textile",
+    hideIgnored:"Hide \"Not for me\"", hideFlagged:"Hide doubtful eligibility", onlyNew:"New (last 7 days)",
+    stCount:n=>`<b>${n}</b> call${n>1?"s":""} shown`,
+    stSoon:n=>`<b>${n}</b> closing within 14 days`,
+    stNew:n=>`<b>${n}</b> new this week`,
+    noDate:"Not announced yet", days:n=>n===0?"Today":(n===1?"Tomorrow":`${n} days`),
+    isNew:"New", verified:"Verified pick", fAge:"Age limit?", fLocal:"Country-restricted?",
+    orig:"Excerpt from the source, original language",
+    open:"View call", cal:"Add to calendar", notes:"Notes", src:"Source: ", verifiedOn:d=>`verified ${d}`,
+    s_none:"Status…", s_interested:"Interested", s_preparing:"Preparing", s_sent:"Submitted",
+    s_accepted:"Selected", s_rejected:"Not selected", s_ignored:"Not for me",
+    empty:"No call matches these filters.",
+    trackEmpty:"Nothing yet. In the \"Calls\" tab, pick a status on a call to see it here.",
+    mine:"Added by me",
+    addTitle:"Add a call found elsewhere",
+    fTitle:"Title", fUrl:"Link", fDeadline:"Deadline", fType:"Type", fNote:"Notes", fAdd:"Add to my tracking",
+    del:"Remove",
+    backupTitle:"Backup",
+    backupText:"Your tracking (statuses, notes, added calls) is stored in this browser. To keep it safe or move it to another computer, export the file and import it there.",
+    export:"Export my tracking", import:"Import tracking",
+    imported:"Tracking imported.", importErr:"File not recognised.",
+    aboutTitle:"How it works",
+    about1:"The list is built first on a selection of major events (prizes, biennials, salons) ranked by level: Reference, Solid, Visibility. Every morning, a robot rereads their official page to spot a new date, and checks two serious sources (European Textile Network and On the Move) to flag other painting or textile calls, marked \"Auto watch\".",
+    about2:"Sorting is automatic, based on keywords: it may let an off-topic call through or miss a good one. The \"Age limit?\" and \"Country-restricted?\" badges flag a doubt to check in the rules. Calls marked \"Verified pick\" were checked by hand on the date shown.",
+    about3:"<b>Before applying, always read the official rules</b> (dates, entry fees, conditions, rights on the works) on the organiser's website.",
+    srcTitle:"Sources checked",
+    srcOk:n=>`${n} call${n>1?"s":""} kept on last run`, srcKo:"unavailable on last run",
+    curatedSrc:"Hand-verified selection",
+    updated:d=>`Last updated: ${d}`,
+    footer:"Personal monitoring tool. Information comes from the websites cited and must be checked with the organisers.",
+    noData:"Data not available yet. Please come back after the first update."
+  }
+};
+const STATUSES=["none","interested","preparing","sent","accepted","rejected","ignored"];
+
+/* ---------------------------------------------------------- stockage */
+const store={
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+let lang=store.get("ddb_lang",(navigator.language||"fr").toLowerCase().startsWith("fr")?"fr":"en");
+let track=store.get("ddb_track",{});      // id -> {status, note}
+let custom=store.get("ddb_custom",[]);    // appels ajoutés à la main
+const state={types:new Set(["prize","exhibition","other"]),discs:new Set(["painting","textile"]),levels:new Set(["reference","solid","visibility","auto"])};
+
+const DATA=window.CALLS_DATA||{updated:null,sources:[],items:[]};
+const today=new Date();today.setHours(0,0,0,0);
+const t=k=>T[lang][k];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const daysLeft=iso=>iso?Math.round((new Date(iso+"T00:00:00")-today)/864e5):null;
+const isNew=it=>it.firstSeen&&((today-new Date(it.firstSeen.slice(0,10)+"T00:00:00"))/864e5)<=7;
+const fmt=(iso,opts)=>new Intl.DateTimeFormat(lang==="fr"?"fr-BE":"en-GB",opts).format(new Date(iso+"T00:00:00"));
+
+function allItems(){
+  const own=custom.map(c=>({...c,mine:true,disciplines:c.disciplines||[],flags:[],score:25,level:"mine"}));
+  return DATA.items.concat(own).filter(it=>!it.deadline||daysLeft(it.deadline)>=0);
+}
+
+/* -------------------------------------------------------------- rendu */
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.title=(lang==="fr"?"Appels à candidatures":"Open calls")+" · Dominique de Bellefroid";
+  document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));
+  document.querySelectorAll("[data-i18n-html]").forEach(e=>e.innerHTML=t(e.dataset.i18nHtml));
+  document.querySelectorAll("[data-i18n-ph]").forEach(e=>e.placeholder=t(e.dataset.i18nPh));
+  document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
+  document.querySelectorAll("[data-type]").forEach(b=>{b.textContent=t("t_"+b.dataset.type);b.classList.toggle("on",state.types.has(b.dataset.type))});
+  document.querySelectorAll("[data-disc]").forEach(b=>{b.textContent=t("d_"+b.dataset.disc);b.classList.toggle("on",state.discs.has(b.dataset.disc))});
+  document.querySelectorAll("[data-level]").forEach(b=>{b.textContent=t("l_"+b.dataset.level);b.classList.toggle("on",state.levels.has(b.dataset.level))});
+  renderAll();
+}
+
+function statusSelect(id){
+  const cur=(track[id]||{}).status||"none";
+  return `<select class="status${cur!=="none"?" set":""}" data-status="${esc(id)}">`+
+    STATUSES.map(s=>`<option value="${s}"${s===cur?" selected":""}>${esc(t("s_"+s))}</option>`).join("")+`</select>`;
+}
+
+function card(it){
+  const dl=daysLeft(it.deadline);
+  const soon=dl!==null&&dl<=14;
+  const when=it.deadline
+    ?`<div class="when${soon?" soon":""}"><div class="d">${fmt(it.deadline,{day:"numeric"})}</div><div class="m">${esc(fmt(it.deadline,{month:"short",year:"numeric"}))}</div><div class="left">${esc(t("days")(dl))}</div></div>`
+    :`<div class="when none"><div class="d">?</div><div class="m">${esc(t("noDate"))}</div></div>`;
+  const recent=it.pageChanged&&((today-new Date(it.pageChanged+"T00:00:00"))/864e5)<=14;
+  const badges=[
+    it.level&&it.level!=="mine"?`<span class="b lv-${it.level}">${esc(t("l_"+it.level))}</span>`:"",
+    `<span class="b ${it.type}">${esc(t("t_"+it.type))}</span>`,
+    recent?`<span class="b upd">${esc(t("pageUpd"))}</span>`:"",
+    ...(it.disciplines||[]).map(d=>`<span class="b ${d}">${esc(t("d_"+d))}</span>`),
+    isNew(it)&&!it.mine?`<span class="b new">${esc(t("isNew"))}</span>`:"",
+    it.mine?`<span class="b ver">${esc(t("mine"))}</span>`:"",
+    (it.flags||[]).includes("age")?`<span class="b warn">${esc(t("fAge"))}</span>`:"",
+    (it.flags||[]).includes("local")?`<span class="b warn">${esc(t("fLocal"))}</span>`:""
+  ].join("");
+  const note=it.curated?(lang==="fr"?it.note_fr:it.note_en):(it.mine?it.note:"");
+  const txt=note?`<p class="txt">${esc(note)}</p>`
+    :(it.summary?`<p class="txt"><span class="orig">${esc(t("orig"))}</span>${esc(it.summary)}</p>`:"");
+  const tr=track[it.id]||{};
+  const ignored=tr.status==="ignored";
+  const extra=(it.autoDeadline?`<div class="autodl">${esc(t("autoDl")(fmt(it.autoDeadline,{day:"numeric",month:"long",year:"numeric"})))}</div>`:"")+
+    (it.closed&&!it.autoDeadline?`<div class="autodl">${esc(t("closedNote"))}</div>`:"");
+  return `<article class="card${ignored||(it.flags||[]).length?" dim":""}" data-id="${esc(it.id)}">
+    ${when}
+    <div class="body">
+      <div class="badges">${badges}</div>
+      <h3>${it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>`:esc(it.title)}</h3>
+      ${it.source?`<div class="src">${esc(t("src"))}${esc(it.source)}${it.verified?" ("+esc(t("verifiedOn")(fmt(it.verified,{day:"numeric",month:"long",year:"numeric"})))+")":""}</div>`:""}
+      ${txt}${extra}
+      <div class="actions">
+        ${statusSelect(it.id)}
+        <button class="btn" data-notes="${esc(it.id)}">✎ ${esc(t("notes"))}</button>
+        ${it.deadline?`<button class="btn" data-ics="${esc(it.id)}">📅 ${esc(t("cal"))}</button>`:""}
+        ${it.url?`<a class="btn primary" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(t("open"))} ↗</a>`:""}
+        ${it.mine?`<button class="btn" data-del="${esc(it.id)}">${esc(t("del"))}</button>`:""}
+      </div>
+      <textarea data-note="${esc(it.id)}" ${tr.note?"":"hidden"} placeholder="${esc(t("notes"))}">${esc(tr.note||"")}</textarea>
+    </div>
+  </article>`;
+}
+
+function filtered(){
+  const q=document.getElementById("q").value.trim().toLowerCase();
+  const hideIgnored=document.getElementById("hideIgnored").checked;
+  const hideFlagged=document.getElementById("hideFlagged").checked;
+  const onlyNew=document.getElementById("onlyNew").checked;
+  let items=allItems().filter(it=>{
+    if(!state.types.has(it.type))return false;
+    if(it.level&&it.level!=="mine"&&!state.levels.has(it.level))return false;
+    if(it.disciplines&&it.disciplines.length&&!it.disciplines.some(d=>state.discs.has(d)))return false;
+    if(hideIgnored&&(track[it.id]||{}).status==="ignored")return false;
+    if(hideFlagged&&(it.flags||[]).length)return false;
+    if(onlyNew&&!isNew(it))return false;
+    if(q&&!(`${it.title} ${it.summary||""} ${it.source||""} ${it.note_fr||""} ${it.note_en||""} ${it.note||""}`).toLowerCase().includes(q))return false;
+    return true;
+  });
+  const sort=document.getElementById("sort").value;
+  const dkey=it=>it.deadline||"9999-12-31";
+  if(sort==="deadline")items.sort((a,b)=>dkey(a).localeCompare(dkey(b))||(b.score||0)-(a.score||0));
+  if(sort==="score")items.sort((a,b)=>(b.score||0)-(a.score||0)||dkey(a).localeCompare(dkey(b)));
+  if(sort==="new")items.sort((a,b)=>(b.firstSeen||"").localeCompare(a.firstSeen||"")||(b.score||0)-(a.score||0));
+  return items;
+}
+
+function renderCalls(){
+  const list=document.getElementById("list");
+  if(!DATA.items.length&&!custom.length){list.innerHTML=`<div class="empty">${esc(t("noData"))}</div>`;document.getElementById("stats").innerHTML="";return}
+  const items=filtered();
+  const soon=items.filter(i=>i.deadline&&daysLeft(i.deadline)<=14).length;
+  const nw=items.filter(isNew).length;
+  document.getElementById("stats").innerHTML=`<span>${t("stCount")(items.length)}</span><span>${t("stSoon")(soon)}</span><span>${t("stNew")(nw)}</span>`;
+  const dated=items.filter(i=>i.deadline), watchList=items.filter(i=>!i.deadline);
+  list.innerHTML=!items.length?`<div class="empty">${esc(t("empty"))}</div>`:
+    dated.map(card).join("")+(watchList.length?`<div class="sect">${esc(t("sectWatch"))}<small>${esc(t("sectWatchSub"))}</small></div>`+watchList.map(card).join(""):"");
+}
+
+function renderTrack(){
+  const byId=Object.fromEntries(allItems().map(i=>[i.id,i]));
+  const groups={};
+  Object.entries(track).forEach(([id,v])=>{
+    if(!v.status||v.status==="none"||!byId[id])return;
+    (groups[v.status]=groups[v.status]||[]).push(byId[id]);
+  });
+  custom.forEach(c=>{if(!track[c.id]||!track[c.id].status||track[c.id].status==="none")(groups.mine=groups.mine||[]).push(c)});
+  const order=["preparing","interested","sent","accepted","rejected","mine","ignored"];
+  const n=Object.values(track).filter(v=>v.status&&v.status!=="none"&&v.status!=="ignored").length;
+  document.getElementById("trackCount").textContent=n;
+  const html=order.filter(k=>groups[k]&&groups[k].length).map(k=>`<div class="group"><h4>${esc(k==="mine"?t("mine"):t("s_"+k))}</h4>`+
+    groups[k].sort((a,b)=>(a.deadline||"9").localeCompare(b.deadline||"9")).map(it=>`<div class="mini"><div><div class="t">${it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>`:esc(it.title)}</div><div class="s">${it.deadline?esc(fmt(it.deadline,{day:"numeric",month:"long",year:"numeric"}))+" · "+esc(t("days")(daysLeft(it.deadline))):esc(t("noDate"))}${(track[it.id]||{}).note?" · ✎ "+esc(track[it.id].note.slice(0,80)):""}</div></div>${statusSelect(it.id)}</div>`).join("")+`</div>`).join("");
+  document.getElementById("trackGroups").innerHTML=html||`<div class="empty" style="margin-top:16px">${esc(t("trackEmpty"))}</div>`;
+}
+
+function renderAbout(){
+  const srcs=(DATA.sources||[]).map(s=>`<div><span class="dot${s.ok?"":" ko"}"></span>${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`:esc(s.name)}<span class="src">${s.ok?esc(t("srcOk")(s.count)):esc(t("srcKo"))}</span></div>`).join("");
+  document.getElementById("srcs").innerHTML=srcs||`<div><span class="dot"></span>${esc(t("curatedSrc"))}</div>`;
+  document.getElementById("updated").textContent=DATA.updated?t("updated")(new Intl.DateTimeFormat(lang==="fr"?"fr-BE":"en-GB",{dateStyle:"long",timeStyle:"short"}).format(new Date(DATA.updated))):"";
+}
+
+function renderAll(){renderCalls();renderTrack();renderAbout()}
+
+/* ------------------------------------------------------------ actions */
+function setTrack(id,patch){track[id]={...(track[id]||{}),...patch};store.set("ddb_track",track)}
+
+function ics(it){
+  const d=it.deadline.replace(/-/g,"");
+  const next=new Date(it.deadline+"T00:00:00");next.setDate(next.getDate()+1);
+  const d2=next.toISOString().slice(0,10).replace(/-/g,"");
+  const clean=s=>String(s||"").replace(/[\\;,]/g,m=>"\\"+m).replace(/\n/g,"\\n");
+  const label=lang==="fr"?"Date limite":"Deadline";
+  const body=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//artist-calls//DdB//FR","BEGIN:VEVENT",
+    `UID:${it.id}@artist-calls`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,"").slice(0,15)}Z`,
+    `DTSTART;VALUE=DATE:${d}`,`DTEND;VALUE=DATE:${d2}`,
+    `SUMMARY:${clean(label+" : "+it.title)}`,`DESCRIPTION:${clean(it.url||"")}`,it.url?`URL:${it.url}`:"",
+    "BEGIN:VALARM","ACTION:DISPLAY","TRIGGER:-P7D",`DESCRIPTION:${clean(label+" J-7")}`,"END:VALARM",
+    "END:VEVENT","END:VCALENDAR"].filter(Boolean).join("\r\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([body],{type:"text/calendar"}));
+  a.download=(it.title.replace(/[^\p{L}\p{N} _.-]/gu,"").slice(0,60).trim()||"deadline")+".ics";
+  document.body.appendChild(a);a.click();a.remove();
+}
+
+document.addEventListener("click",e=>{
+  const el=e.target.closest("button,[data-tab]");if(!el)return;
+  if(el.dataset.lang){lang=el.dataset.lang;store.set("ddb_lang",lang);applyLang();return}
+  if(el.dataset.tab){
+    document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b===el));
+    document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="p-"+el.dataset.tab));
+    renderAll();return}
+  if(el.dataset.type){const k=el.dataset.type;state.types.has(k)?state.types.delete(k):state.types.add(k);el.classList.toggle("on");renderCalls();return}
+  if(el.dataset.level){const k=el.dataset.level;state.levels.has(k)?state.levels.delete(k):state.levels.add(k);el.classList.toggle("on");renderCalls();return}
+  if(el.dataset.disc){const k=el.dataset.disc;state.discs.has(k)?state.discs.delete(k):state.discs.add(k);el.classList.toggle("on");renderCalls();return}
+  if(el.dataset.notes){const ta=document.querySelector(`textarea[data-note="${CSS.escape(el.dataset.notes)}"]`);ta.hidden=!ta.hidden;if(!ta.hidden)ta.focus();return}
+  if(el.dataset.ics){const it=allItems().find(i=>i.id===el.dataset.ics);if(it)ics(it);return}
+  if(el.dataset.del){custom=custom.filter(c=>c.id!==el.dataset.del);store.set("ddb_custom",custom);delete track[el.dataset.del];store.set("ddb_track",track);renderAll();return}
+  if(el.id==="exportBtn"){
+    const blob=new Blob([JSON.stringify({app:"ddb-artist-calls",exported:new Date().toISOString(),track,custom},null,1)],{type:"application/json"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="suivi-appels-"+new Date().toISOString().slice(0,10)+".json";
+    document.body.appendChild(a);a.click();a.remove();}
+});
+document.addEventListener("change",e=>{
+  const el=e.target;
+  if(el.dataset.status){setTrack(el.dataset.status,{status:el.value});renderAll();return}
+  if(["hideIgnored","hideFlagged","onlyNew","sort"].includes(el.id)){renderCalls();return}
+  if(el.id==="importFile"&&el.files[0]){
+    el.files[0].text().then(txt=>{
+      const d=JSON.parse(txt);if(d.app!=="ddb-artist-calls")throw 0;
+      track={...track,...(d.track||{})};
+      const ids=new Set(custom.map(c=>c.id));(d.custom||[]).forEach(c=>{if(!ids.has(c.id))custom.push(c)});
+      store.set("ddb_track",track);store.set("ddb_custom",custom);renderAll();alert(t("imported"));
+    }).catch(()=>alert(t("importErr")));el.value="";}
+});
+let noteTimer;
+document.addEventListener("input",e=>{
+  if(e.target.id==="q"){renderCalls();return}
+  if(e.target.dataset.note){const id=e.target.dataset.note,v=e.target.value;clearTimeout(noteTimer);noteTimer=setTimeout(()=>{setTrack(id,{note:v});renderTrack()},400)}
+});
+document.getElementById("addForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const it={id:"mine-"+Date.now().toString(36),title:f.get("title").trim(),url:f.get("url").trim(),
+    deadline:f.get("deadline")||null,type:f.get("type"),note:f.get("note").trim(),disciplines:[],
+    firstSeen:new Date().toISOString().slice(0,10)};
+  if(!it.title)return;
+  custom.push(it);store.set("ddb_custom",custom);setTrack(it.id,{status:"interested"});
+  e.target.reset();renderAll();
+});
+
+applyLang();
+})();
+</script>
+</body>
+</html>
