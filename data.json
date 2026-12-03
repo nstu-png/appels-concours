@@ -1,6 +1,26 @@
 {
- "updated": "2026-12-03T09:01:37+00:00",
- "sources": [],
+ "updated": "2026-12-03T09:04:48+00:00",
+ "sources": [
+  {
+   "name": "Liste de référence (pages officielles)",
+   "url": "",
+   "ok": false,
+   "count": 10,
+   "watched": 9
+  },
+  {
+   "name": "European Textile Network",
+   "url": "https://etn-net.org/competitions.html",
+   "ok": true,
+   "count": 21
+  },
+  {
+   "name": "On the Move",
+   "url": "https://on-the-move.org/news",
+   "ok": true,
+   "count": 3
+  }
+ ],
  "items": [
   {
    "title": "Fiber Art Now : Faces + Figures",
@@ -60,6 +80,86 @@
    "firstSeen": "2026-12-03"
   },
   {
+   "id": "ab6dee1ef28f",
+   "title": "Open Call BIEN 2027",
+   "url": "https://etn-net.org/berichte/open-call-bien-2027textile-art-biennial-sideadline-21-12-2026.html",
+   "source": "European Textile Network",
+   "deadline": "2026-12-21",
+   "summary": "Open Call BIEN 2027 · Textile Art Biennial, SI · Deadline: 21.12.2026 · competitions, exhibitions textile Textile Art Biennial, SI",
+   "level": "auto",
+   "type": "prize",
+   "disciplines": [
+    "textile"
+   ],
+   "flags": [],
+   "score": 8,
+   "firstSeen": "2026-12-03"
+  },
+  {
+   "id": "580978fb4df8",
+   "title": "",
+   "url": "https://on-the-move.org/news/narva-art-residency-artistic-research-fellowship-2027-commoning-securities-green-practices-and",
+   "source": "On the Move",
+   "deadline": "2026-12-28",
+   "summary": "Narva Art Residency (NART), together with Tallinn University’s (TLU) research project ‘From Transition to Transformations: Commoning Securities, Green Practices and Livelihoods’, has announced an open call for a two-month funded artistic research fellowship. The selected artist will live and do their artistic project…",
+   "level": "auto",
+   "type": "exhibition",
+   "disciplines": [
+    "painting"
+   ],
+   "flags": [],
+   "score": 6,
+   "firstSeen": "2026-12-03"
+  },
+  {
+   "id": "c42a23633543",
+   "title": "",
+   "url": "https://on-the-move.org/news/espacio-mnwal-residency-palestinian-artists-living-palestine-chile",
+   "source": "On the Move",
+   "deadline": "2026-12-30",
+   "summary": "Espacio MNWAL (Chile), in collaboration with Wonder Cabinet and Darat Nada Atrash, invites Palestinian artists and artists of Palestinian descent who currently live in Palestine and occupied Palestinian territory to apply for an artistic residency in the Patronato neighbourhood of Santiago, Chile, from 15 March – 15…",
+   "level": "auto",
+   "type": "exhibition",
+   "disciplines": [
+    "painting"
+   ],
+   "flags": [],
+   "score": 6,
+   "firstSeen": "2026-12-03"
+  },
+  {
+   "id": "0da79187ab4c",
+   "title": "",
+   "url": "https://on-the-move.org/news/george-town-festival-2027-international-open-call-malaysia",
+   "source": "On the Move",
+   "deadline": "2026-12-31",
+   "summary": "The George Town Festival (GTF) invites artists, creative practitioners and groups from Malaysia and around the world to share their ideas and propose programmes for GTF 2027, scheduled to take place in Penang, Malaysia from 6 to 15 August 2027. Over the years, the Festival has grown into a platform that spans visual…",
+   "level": "auto",
+   "type": "exhibition",
+   "disciplines": [
+    "painting"
+   ],
+   "flags": [],
+   "score": 6,
+   "firstSeen": "2026-12-03"
+  },
+  {
+   "id": "d00416d7951e",
+   "title": "Open Call: SCYTHIA Micro Textile & Fibre Art",
+   "url": "https://etn-net.org/berichte/open-call-scythia-micro-textile-fibre-art-ivano-frankivsk-uadeadline-01-02-2027.html",
+   "source": "European Textile Network",
+   "deadline": "2027-02-01",
+   "summary": "Open Call: SCYTHIA Micro Textile & Fibre Art · Ivano-Frankivs'k, UA · Deadline: 01.02.2027 · competitions, exhibitions textile Ivano-Frankivs'k, UA",
+   "level": "auto",
+   "type": "prize",
+   "disciplines": [
+    "textile"
+   ],
+   "flags": [],
+   "score": 8,
+   "firstSeen": "2026-12-03"
+  },
+  {
    "title": "International Triennial of Textile Arts 2027 (Hongrie), « Interwoven Generation »",
    "url": "https://textileartstriennialhungary.com/2025/08/25/felhivas-call-for-entries-2027/",
    "source": "European Textile Network",
@@ -77,7 +177,7 @@
    "curated": true,
    "flags": [],
    "score": 20,
-   "pageHash": null,
+   "pageHash": "51a58e381ba389b816a2e82c75e6906fa651740f",
    "pageChanged": null,
    "autoDeadline": null,
    "firstSeen": "2026-12-03"
@@ -119,7 +219,7 @@
    "curated": true,
    "flags": [],
    "score": 30,
-   "pageHash": null,
+   "pageHash": "b1071c5a16f0fe3092f539aed0732d08c33c8a7d",
    "pageChanged": null,
    "autoDeadline": null,
    "firstSeen": "2026-12-03"
@@ -164,6 +264,7 @@
    "pageHash": null,
    "pageChanged": null,
    "autoDeadline": null,
+   "watchError": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.",
    "firstSeen": "2026-12-03"
   },
   {
@@ -184,7 +285,7 @@
    "curated": true,
    "flags": [],
    "score": 30,
-   "pageHash": null,
+   "pageHash": "060b08a4edaa02fa8ce7091351869ef39dcf0de0",
    "pageChanged": null,
    "autoDeadline": null,
    "firstSeen": "2026-12-03"
@@ -207,7 +308,7 @@
    "curated": true,
    "flags": [],
    "score": 30,
-   "pageHash": null,
+   "pageHash": "4360e054fac934deda8cc860233895fe7e0f0699",
    "pageChanged": null,
    "autoDeadline": null,
    "firstSeen": "2026-12-03"
@@ -230,7 +331,7 @@
    "curated": true,
    "flags": [],
    "score": 30,
-   "pageHash": null,
+   "pageHash": "153bbf60500b8d989bbf6614cf32ae91573a28e5",
    "pageChanged": null,
    "autoDeadline": null,
    "firstSeen": "2026-12-03"
@@ -253,7 +354,7 @@
    "curated": true,
    "flags": [],
    "score": 30,
-   "pageHash": null,
+   "pageHash": "6a3ff9f821203e6aed34dc3243a04409908145d8",
    "pageChanged": null,
    "autoDeadline": null,
    "firstSeen": "2026-12-03"
@@ -276,7 +377,7 @@
    "curated": true,
    "flags": [],
    "score": 30,
-   "pageHash": null,
+   "pageHash": "2ae246c9c34af82b0888ff2620283773c2337673",
    "pageChanged": null,
    "autoDeadline": null,
    "firstSeen": "2026-12-03"
@@ -299,7 +400,7 @@
    "curated": true,
    "flags": [],
    "score": 30,
-   "pageHash": null,
+   "pageHash": "1d5b8e083220a809e83c5cc320de6c316b853290",
    "pageChanged": null,
    "autoDeadline": null,
    "firstSeen": "2026-12-03"
@@ -322,9 +423,25 @@
    "curated": true,
    "flags": [],
    "score": 20,
-   "pageHash": null,
+   "pageHash": "2f2ba34c68be0f512310ef69f295434c0265792b",
    "pageChanged": null,
    "autoDeadline": null,
+   "firstSeen": "2026-12-03"
+  },
+  {
+   "id": "36aaa23ba596",
+   "title": "2025 - Report",
+   "url": "https://etn-net.org/berichte/etn-artists-in-residenceat-the-textile-centre-haslach-at05-08-15-08-2025.html",
+   "source": "European Textile Network",
+   "deadline": null,
+   "summary": "2025 - Report textile",
+   "level": "auto",
+   "type": "prize",
+   "disciplines": [
+    "textile"
+   ],
+   "flags": [],
+   "score": 6,
    "firstSeen": "2026-12-03"
   }
  ]
