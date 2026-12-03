@@ -154,6 +154,8 @@
   .srcs div{display:flex;gap:10px;align-items:center;font:400 15px var(--sans)}
   .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}.dot.ko{background:var(--warm)}
   .about .src{text-align:center}
+  .sync{text-align:center;font:400 13px var(--sans)!important;letter-spacing:.5px;color:var(--accent-d)!important;margin-bottom:6px!important}
+  .sync.error{color:var(--warm)!important} .sync.local{color:var(--muted)!important}
   footer{color:var(--muted);font:400 12px var(--sans);letter-spacing:.5px;text-align:center;padding:30px 0 50px;border-top:1px solid var(--line)}
   @media (max-width:700px){
     .bar{position:static}
@@ -257,6 +259,7 @@
         <div class="full"><button class="btn primary" type="submit" data-i18n="fAdd"></button></div>
       </form>
       <h2 data-i18n="backupTitle"></h2>
+      <p class="sync" id="syncState"></p>
       <p data-i18n="backupText"></p>
       <div class="actions">
         <button class="btn" id="exportBtn" data-i18n="export"></button>
@@ -322,7 +325,8 @@ const T = {
     fTitle:"Intitulé", fUrl:"Lien", fDeadline:"Date limite", fType:"Type", fNote:"Notes", fAdd:"Ajouter à mon suivi",
     del:"Retirer",
     backupTitle:"Sauvegarde",
-    backupText:"Le suivi (statuts, notes, appels ajoutés) est enregistré dans ce navigateur. Pour le garder en sécurité ou le passer sur un autre ordinateur, exportez le fichier puis importez-le de l'autre côté.",
+    backupText:"Le suivi (statuts, notes, appels ajoutés) est enregistré en ligne à chaque modification, et on le retrouve sur tous ses appareils. Pour garder en plus une copie chez soi, exportez le fichier ; il peut être réimporté à tout moment.",
+    sync_saved:"✓ Suivi enregistré en ligne", sync_saving:"Enregistrement…", sync_error:"⚠ Pas de connexion : modifications gardées sur cet appareil, à réessayer plus tard", sync_local:"Suivi enregistré sur cet appareil uniquement",
     export:"Exporter mon suivi", import:"Importer un suivi",
     imported:"Suivi importé.", importErr:"Fichier non reconnu.",
     aboutTitle:"Comment ça marche",
@@ -372,7 +376,8 @@ const T = {
     fTitle:"Title", fUrl:"Link", fDeadline:"Deadline", fType:"Type", fNote:"Notes", fAdd:"Add to my tracking",
     del:"Remove",
     backupTitle:"Backup",
-    backupText:"Your tracking (statuses, notes, added calls) is stored in this browser. To keep it safe or move it to another computer, export the file and import it there.",
+    backupText:"Your tracking (statuses, notes, added calls) is saved online at every change, and is available on all devices. To keep an extra copy at home, export the file; it can be imported again at any time.",
+    sync_saved:"✓ Tracking saved online", sync_saving:"Saving…", sync_error:"⚠ No connection: changes kept on this device, try again later", sync_local:"Tracking saved on this device only",
     export:"Export my tracking", import:"Import tracking",
     imported:"Tracking imported.", importErr:"File not recognised.",
     aboutTitle:"How it works",
@@ -390,9 +395,11 @@ const T = {
 const STATUSES=["none","interested","preparing","sent","accepted","rejected","ignored"];
 
 /* ---------------------------------------------------------- stockage */
+var SYNC={on:false,timer:null,pending:false,state:"local"};
 const store={
   get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
-  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}
+    if(k==="ddb_track"||k==="ddb_custom")pushRemote();}
 };
 let lang=store.get("ddb_lang",(navigator.language||"fr").toLowerCase().startsWith("fr")?"fr":"en");
 let track=store.get("ddb_track",{});      // id -> {status, note}
@@ -562,7 +569,7 @@ function renderAbout(){
   document.getElementById("updated").textContent=DATA.updated?t("updated")(new Intl.DateTimeFormat(lang==="fr"?"fr-BE":"en-GB",{dateStyle:"long",timeStyle:"short"}).format(new Date(DATA.updated))):"";
 }
 
-function renderAll(){renderCalls();renderTrack();renderAbout()}
+function renderAll(){renderCalls();renderTrack();renderAbout();showSync(SYNC.state)}
 
 /* ------------------------------------------------------------ actions */
 function setTrack(id,patch){track[id]={...(track[id]||{}),...patch};store.set("ddb_track",track)}
@@ -634,7 +641,41 @@ document.getElementById("addForm").addEventListener("submit",e=>{
   e.target.reset();renderAll();
 });
 
+/* ------------------------------------------- sauvegarde en ligne */
+function showSync(state){
+  SYNC.state=state;
+  const el=document.getElementById("syncState"); if(!el)return;
+  el.textContent=t("sync_"+state)||"";
+  el.className="sync "+state;
+}
+function pushRemote(){
+  if(!SYNC.on)return;
+  SYNC.pending=true; clearTimeout(SYNC.timer); showSync("saving");
+  SYNC.timer=setTimeout(()=>{
+    fetch("/api/track",{method:"PUT",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({track,custom})})
+      .then(r=>{SYNC.pending=false;showSync(r.ok?"saved":"error")})
+      .catch(()=>{SYNC.pending=false;showSync("error")});
+  },600);
+}
+async function loadRemote(){
+  if(SYNC.pending)return;
+  try{
+    const r=await fetch("/api/track",{credentials:"same-origin",cache:"no-store"});
+    if(!r.ok||!(r.headers.get("content-type")||"").includes("json")){showSync("local");return}
+    const d=await r.json(); SYNC.on=true;
+    const remoteHas=Object.keys(d.track||{}).length||(d.custom||[]).length;
+    if(remoteHas){
+      track=d.track||{}; custom=d.custom||[];
+      try{localStorage.setItem("ddb_track",JSON.stringify(track));localStorage.setItem("ddb_custom",JSON.stringify(custom))}catch(e){}
+      showSync("saved"); renderAll();
+    }else if(Object.keys(track).length||custom.length){pushRemote()}
+    else showSync("saved");
+  }catch(e){showSync("local")}
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")loadRemote()});
+
 applyLang();
+loadRemote();
 })();
 </script>
 </body>
