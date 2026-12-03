@@ -1,10 +1,11 @@
 {
- "updated": "2026-12-03T09:04:48+00:00",
+ "updated": "2026-12-03T09:07:57+00:00",
+ "filterVersion": 2,
  "sources": [
   {
-   "name": "Liste de référence (pages officielles)",
+   "name": "Liste de référence : 9/10 pages officielles relues",
    "url": "",
-   "ok": false,
+   "ok": true,
    "count": 10,
    "watched": 9
   },
@@ -12,13 +13,13 @@
    "name": "European Textile Network",
    "url": "https://etn-net.org/competitions.html",
    "ok": true,
-   "count": 21
+   "count": 20
   },
   {
    "name": "On the Move",
    "url": "https://on-the-move.org/news",
    "ok": true,
-   "count": 3
+   "count": 1
   }
  ],
  "items": [
@@ -80,67 +81,19 @@
    "firstSeen": "2026-12-03"
   },
   {
-   "id": "ab6dee1ef28f",
-   "title": "Open Call BIEN 2027",
-   "url": "https://etn-net.org/berichte/open-call-bien-2027textile-art-biennial-sideadline-21-12-2026.html",
-   "source": "European Textile Network",
-   "deadline": "2026-12-21",
-   "summary": "Open Call BIEN 2027 · Textile Art Biennial, SI · Deadline: 21.12.2026 · competitions, exhibitions textile Textile Art Biennial, SI",
-   "level": "auto",
-   "type": "prize",
-   "disciplines": [
-    "textile"
-   ],
-   "flags": [],
-   "score": 8,
-   "firstSeen": "2026-12-03"
-  },
-  {
-   "id": "580978fb4df8",
-   "title": "",
-   "url": "https://on-the-move.org/news/narva-art-residency-artistic-research-fellowship-2027-commoning-securities-green-practices-and",
-   "source": "On the Move",
-   "deadline": "2026-12-28",
-   "summary": "Narva Art Residency (NART), together with Tallinn University’s (TLU) research project ‘From Transition to Transformations: Commoning Securities, Green Practices and Livelihoods’, has announced an open call for a two-month funded artistic research fellowship. The selected artist will live and do their artistic project…",
-   "level": "auto",
-   "type": "exhibition",
-   "disciplines": [
-    "painting"
-   ],
-   "flags": [],
-   "score": 6,
-   "firstSeen": "2026-12-03"
-  },
-  {
    "id": "c42a23633543",
-   "title": "",
+   "title": "Espacio mnwal residency palestinian artists living palestine chile",
    "url": "https://on-the-move.org/news/espacio-mnwal-residency-palestinian-artists-living-palestine-chile",
    "source": "On the Move",
    "deadline": "2026-12-30",
    "summary": "Espacio MNWAL (Chile), in collaboration with Wonder Cabinet and Darat Nada Atrash, invites Palestinian artists and artists of Palestinian descent who currently live in Palestine and occupied Palestinian territory to apply for an artistic residency in the Patronato neighbourhood of Santiago, Chile, from 15 March – 15…",
    "level": "auto",
-   "type": "exhibition",
+   "type": "residency",
    "disciplines": [
     "painting"
    ],
    "flags": [],
-   "score": 6,
-   "firstSeen": "2026-12-03"
-  },
-  {
-   "id": "0da79187ab4c",
-   "title": "",
-   "url": "https://on-the-move.org/news/george-town-festival-2027-international-open-call-malaysia",
-   "source": "On the Move",
-   "deadline": "2026-12-31",
-   "summary": "The George Town Festival (GTF) invites artists, creative practitioners and groups from Malaysia and around the world to share their ideas and propose programmes for GTF 2027, scheduled to take place in Penang, Malaysia from 6 to 15 August 2027. Over the years, the Festival has grown into a platform that spans visual…",
-   "level": "auto",
-   "type": "exhibition",
-   "disciplines": [
-    "painting"
-   ],
-   "flags": [],
-   "score": 6,
+   "score": 1,
    "firstSeen": "2026-12-03"
   },
   {
@@ -426,22 +379,6 @@
    "pageHash": "2f2ba34c68be0f512310ef69f295434c0265792b",
    "pageChanged": null,
    "autoDeadline": null,
-   "firstSeen": "2026-12-03"
-  },
-  {
-   "id": "36aaa23ba596",
-   "title": "2025 - Report",
-   "url": "https://etn-net.org/berichte/etn-artists-in-residenceat-the-textile-centre-haslach-at05-08-15-08-2025.html",
-   "source": "European Textile Network",
-   "deadline": null,
-   "summary": "2025 - Report textile",
-   "level": "auto",
-   "type": "prize",
-   "disciplines": [
-    "textile"
-   ],
-   "flags": [],
-   "score": 6,
    "firstSeen": "2026-12-03"
   }
  ]
