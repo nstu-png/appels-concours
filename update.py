@@ -411,7 +411,9 @@ def dedupe(items):
 def still_relevant(it):
     if it.get("curated") and it.get("watch") and it.get("deadline") \
             and date.fromisoformat(it["deadline"]) < TODAY:
-        it["deadline"] = None          # édition close : on garde l'appel à surveiller
+        it["lastDeadline"] = it["deadline"]   # édition close : on garde l'appel à surveiller
+        it["deadline"] = None
+        it["opens"] = None
         it["closed"] = True
     if it.get("curated") and not it.get("deadline"):
         return True

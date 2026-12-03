@@ -62,9 +62,46 @@
   .stats{display:flex;gap:22px;flex-wrap:wrap;margin:18px 0 0;font:400 12px var(--sans);letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
   .stats b{color:var(--ink);font-weight:700}
 
+  /* calendrier des inscriptions */
+  .cal{margin:34px 0 10px}
+  .cal h2{font:600 30px/1.2 var(--serif);color:var(--ink);text-align:center;margin:0}
+  .cal .calsub{text-align:center;font:400 18px/1.5 var(--serif);color:var(--text);margin:6px auto 18px;max-width:600px}
+  .cal table{width:100%;border-collapse:collapse}
+  .cal th{font:400 11px var(--sans);letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid #ccc}
+  .cal td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  .cal tr.r{cursor:pointer} .cal tr.r:hover td{background:#fafafa}
+  .cal .dl{font:600 19px/1.2 var(--serif);color:var(--ink);white-space:nowrap}
+  .cal .dl small{display:block;font:700 10.5px var(--sans);letter-spacing:1px;color:var(--muted);margin-top:3px}
+  .cal tr.soonrow .dl,.cal tr.soonrow .dl small{color:var(--warm)}
+  .cal .op{font:400 14px var(--sans);color:var(--text);white-space:nowrap}
+  .cal .nm{font:600 18px/1.3 var(--serif);color:var(--ink)}
+  .cal .st{font:400 11px/1.3 var(--sans);letter-spacing:1px;text-transform:uppercase;padding:5px 7px;border:1px solid #ddd;color:var(--muted);display:inline-block;white-space:nowrap}
+  .st.open{border-color:var(--accent);color:var(--accent-d)}
+  .st.soon{border-color:var(--warm);color:var(--warm)}
+  .st.check{border-style:dashed;border-color:var(--warm);color:var(--warm)}
+  .st.closed{color:#aaa}
+  .cal .lvl{margin-top:4px}
+  .cal tr.sep td{padding:22px 10px 8px;font:400 11px var(--sans);letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid #ccc;cursor:default}
+  .entry{margin-top:8px;font:700 13px var(--sans);letter-spacing:.3px;color:var(--ink)}
+  .entry.off{color:#aaa;font-weight:400}
+  .card.flash{animation:flash 1.6s ease}
+  @keyframes flash{0%{background:#e6f9fc}100%{background:#fff}}
+  .listhead{margin:46px 0 0;text-align:center;font:600 30px/1.2 var(--serif);color:var(--ink);padding-bottom:14px;border-bottom:1px solid var(--line)}
+  @media (max-width:700px){
+    .cal thead{display:none}
+    .cal tr.r{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+    .cal tr.r td{border:0;padding:2px 0}
+    .cal td.op{grid-column:2;grid-row:2}
+    .cal td.op:empty{display:none}
+    .cal td.op::before{content:attr(data-l) " : ";color:var(--muted)}
+    .cal td.nmc{grid-column:2;grid-row:1}
+    .cal td.dlc{grid-row:1/span 3}
+    .cal td.stc{grid-column:2}
+  }
+
   /* liste */
   .list{display:block}
-  .card{display:grid;grid-template-columns:110px 1fr;gap:0 28px;padding:30px 0;border-bottom:1px solid var(--line)}
+  .card{scroll-margin-top:96px;display:grid;grid-template-columns:110px 1fr;gap:0 28px;padding:30px 0;border-bottom:1px solid var(--line)}
   .card.dim{opacity:.55}
   .when{text-align:center;padding-top:4px}
   .when .d{font:600 44px/1 var(--serif);color:var(--ink)}
@@ -196,6 +233,8 @@
         </details>
       </div>
       <div class="stats" id="stats"></div>
+      <div class="cal" id="cal"></div>
+      <div class="listhead" id="listhead"></div>
       <div class="list" id="list"></div>
     </section>
 
@@ -254,6 +293,12 @@ const T = {
     search:"Rechercher (mot, pays, organisateur…)",
     sortDeadline:"Trier par date limite", sortScore:"Trier par pertinence", sortNew:"Les plus récents d'abord",
     lblType:"Type", lblDisc:"Discipline", lblLevel:"Niveau", refine:"Affiner la liste",
+    calTitle:"Calendrier des inscriptions", calSub:"Toutes les dates d'un coup d'œil, de la plus proche à la plus lointaine. Cliquez sur une ligne pour voir le détail.",
+    colDeadline:"Date limite", colOpens:"Ouverture", colCall:"Concours", colStatus:"Inscriptions",
+    stOpen:"Ouvertes", stOpens:d=>`Ouvrent le ${d}`, stDetected:"Date repérée, à vérifier", stClosed:"Fermées", stUnknown:"Pas encore annoncées",
+    calWatch:"Prochaine édition pas encore annoncée", listHead:"Le détail de chaque appel",
+    entryRange:(a,b)=>`Inscriptions : du ${a} au ${b}`, entryUntil:b=>`Inscriptions jusqu'au ${b}`, entryOpensLater:(a,b)=>`Inscriptions : du ${a} au ${b} (pas encore ouvertes)`,
+    entryClosed:d=>`Inscriptions fermées depuis le ${d}. Prochaine édition pas encore annoncée.`, entryUnknown:"Dates de la prochaine édition pas encore annoncées.",
     l_reference:"Référence", l_solid:"Solide", l_visibility:"Visibilité", l_auto:"Veille auto",
     sectWatch:"À surveiller", sectWatchSub:"Grands rendez-vous dont la prochaine édition n'est pas encore annoncée. Le robot relit leur page officielle chaque jour.",
     autoDl:d=>`Date repérée automatiquement sur la page officielle : ${d} (à vérifier)`,
@@ -298,6 +343,12 @@ const T = {
     search:"Search (word, country, organiser…)",
     sortDeadline:"Sort by deadline", sortScore:"Sort by relevance", sortNew:"Newest first",
     lblType:"Type", lblDisc:"Discipline", lblLevel:"Level", refine:"Refine the list",
+    calTitle:"Submission calendar", calSub:"All dates at a glance, from the nearest to the furthest. Click a row to see the details.",
+    colDeadline:"Deadline", colOpens:"Opens", colCall:"Call", colStatus:"Entries",
+    stOpen:"Open", stOpens:d=>`Open on ${d}`, stDetected:"Date spotted, to check", stClosed:"Closed", stUnknown:"Not announced yet",
+    calWatch:"Next edition not announced yet", listHead:"Details of each call",
+    entryRange:(a,b)=>`Entries: ${a} to ${b}`, entryUntil:b=>`Entries until ${b}`, entryOpensLater:(a,b)=>`Entries: ${a} to ${b} (not open yet)`,
+    entryClosed:d=>`Entries closed on ${d}. Next edition not announced yet.`, entryUnknown:"Dates of the next edition not announced yet.",
     l_reference:"Reference", l_solid:"Solid", l_visibility:"Visibility", l_auto:"Auto watch",
     sectWatch:"To watch", sectWatchSub:"Major events whose next edition is not announced yet. The robot rereads their official page every day.",
     autoDl:d=>`Date spotted automatically on the official page: ${d} (to check)`,
@@ -381,6 +432,35 @@ function statusSelect(id){
     STATUSES.map(s=>`<option value="${s}"${s===cur?" selected":""}>${esc(t("s_"+s))}</option>`).join("")+`</select>`;
 }
 
+const longDate=iso=>fmt(iso,{day:"numeric",month:"long",year:"numeric"});
+function entryInfo(it){
+  if(it.deadline){
+    if(it.opens&&daysLeft(it.opens)>0) return {k:"soon",st:t("stOpens")(fmt(it.opens,{day:"numeric",month:"short"})),line:t("entryOpensLater")(longDate(it.opens),longDate(it.deadline))};
+    return {k:"open",st:t("stOpen"),line:it.opens?t("entryRange")(longDate(it.opens),longDate(it.deadline)):t("entryUntil")(longDate(it.deadline))};
+  }
+  if(it.autoDeadline) return {k:"check",st:t("stDetected"),line:t("autoDl")(longDate(it.autoDeadline)),off:false};
+  if(it.lastDeadline) return {k:"closed",st:t("stClosed"),line:t("entryClosed")(longDate(it.lastDeadline)),off:true};
+  return {k:"closed",st:t("stUnknown"),line:t("entryUnknown"),off:true};
+}
+function renderCal(items){
+  const key=i=>i.deadline||i.autoDeadline||"";
+  const dated=items.filter(key).sort((a,b)=>key(a).localeCompare(key(b)));
+  const rest=items.filter(i=>!key(i));
+  const row=it=>{
+    const e=entryInfo(it), dl=key(it), n=dl?daysLeft(dl):null;
+    const lv=it.level&&it.level!=="mine"?`<div class="lvl"><span class="b lv-${it.level}">${esc(t("l_"+it.level))}</span></div>`:"";
+    return `<tr class="r${n!==null&&n<=14?" soonrow":""}" data-goto="${esc(it.id)}">
+      <td class="dlc"><div class="dl">${dl?esc(fmt(dl,{day:"numeric",month:"short",year:"numeric"}))+`<small>${esc(t("days")(n))}</small>`:"—"}</div></td>
+      <td class="op" data-l="${esc(t("colOpens"))}">${it.opens&&dl?esc(fmt(it.opens,{day:"numeric",month:"short"})):""}</td>
+      <td class="nmc"><div class="nm">${esc(it.title)}</div>${lv}</td>
+      <td class="stc"><span class="st ${e.k}">${esc(e.st)}</span></td></tr>`;
+  };
+  document.getElementById("cal").innerHTML=!items.length?"":
+    `<h2>${esc(t("calTitle"))}</h2><p class="calsub">${esc(t("calSub"))}</p>
+     <table><thead><tr><th>${esc(t("colDeadline"))}</th><th>${esc(t("colOpens"))}</th><th>${esc(t("colCall"))}</th><th>${esc(t("colStatus"))}</th></tr></thead>
+     <tbody>${dated.map(row).join("")}${rest.length?`<tr class="sep"><td colspan="4">${esc(t("calWatch"))}</td></tr>`+rest.map(row).join(""):""}</tbody></table>`;
+  document.getElementById("listhead").textContent=items.length?t("listHead"):"";
+}
 function card(it){
   const dl=daysLeft(it.deadline);
   const soon=dl!==null&&dl<=14;
@@ -403,14 +483,14 @@ function card(it){
     :(it.summary?`<p class="txt"><span class="orig">${esc(t("orig"))}</span>${esc(it.summary)}</p>`:"");
   const tr=track[it.id]||{};
   const ignored=tr.status==="ignored";
-  const extra=(it.autoDeadline?`<div class="autodl">${esc(t("autoDl")(fmt(it.autoDeadline,{day:"numeric",month:"long",year:"numeric"})))}</div>`:"")+
-    (it.closed&&!it.autoDeadline?`<div class="autodl">${esc(t("closedNote"))}</div>`:"");
+  const extra="";
   return `<article class="card${ignored||(it.flags||[]).length?" dim":""}" data-id="${esc(it.id)}">
     ${when}
     <div class="body">
       <div class="badges">${badges}</div>
       <h3>${it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>`:esc(it.title)}</h3>
       ${it.source?`<div class="src">${esc(t("src"))}${esc(it.source)}${it.verified?" ("+esc(t("verifiedOn")(fmt(it.verified,{day:"numeric",month:"long",year:"numeric"})))+")":""}</div>`:""}
+      ${(()=>{const e=entryInfo(it);return `<div class="entry${e.off?" off":""}">${esc(e.line)}</div>`})()}
       ${txt}${extra}
       <div class="actions">
         ${statusSelect(it.id)}
@@ -449,11 +529,12 @@ function filtered(){
 
 function renderCalls(){
   const list=document.getElementById("list");
-  if(!DATA.items.length&&!custom.length){list.innerHTML=`<div class="empty">${esc(t("noData"))}</div>`;document.getElementById("stats").innerHTML="";return}
+  if(!DATA.items.length&&!custom.length){document.getElementById("cal").innerHTML="";list.innerHTML=`<div class="empty">${esc(t("noData"))}</div>`;document.getElementById("stats").innerHTML="";return}
   const items=filtered();
   const soon=items.filter(i=>i.deadline&&daysLeft(i.deadline)<=14).length;
   const nw=items.filter(isNew).length;
   document.getElementById("stats").innerHTML=`<span>${t("stCount")(items.length)}</span><span>${t("stSoon")(soon)}</span><span>${t("stNew")(nw)}</span>`;
+  renderCal(items);
   const dated=items.filter(i=>i.deadline), watchList=items.filter(i=>!i.deadline);
   list.innerHTML=!items.length?`<div class="empty">${esc(t("empty"))}</div>`:
     dated.map(card).join("")+(watchList.length?`<div class="sect">${esc(t("sectWatch"))}<small>${esc(t("sectWatchSub"))}</small></div>`+watchList.map(card).join(""):"");
@@ -505,6 +586,9 @@ function ics(it){
 }
 
 document.addEventListener("click",e=>{
+  const tr=e.target.closest("tr[data-goto]");
+  if(tr){const c=document.querySelector(`article.card[data-id="${CSS.escape(tr.dataset.goto)}"]`);
+    if(c){c.scrollIntoView({behavior:"smooth",block:"start"});c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash")}return}
   const el=e.target.closest("button,[data-tab]");if(!el)return;
   if(el.dataset.lang){lang=el.dataset.lang;store.set("ddb_lang",lang);applyLang();return}
   if(el.dataset.tab){
