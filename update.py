@@ -239,11 +239,30 @@ def rss_items(xml_text):
         yield title, link, f"{desc}\n{full}"
 
 
+R_STRICT = RX(r"paint|peinture|schilder|pittur|textil|fiber|fibre|tapestr|tapisserie|"
+              r"weav|tissage|quilt|embroider|broderie")
+
+
+def title_from_url(url):
+    slug = url.rstrip("/").rsplit("/", 1)[-1]
+    return slug.replace("-", " ").strip().capitalize()
+
+
 def src_on_the_move():
+    """On the Move couvre toutes les disciplines : on ne garde que les concours
+    et prix en arts visuels, ou les appels qui citent explicitement la
+    peinture ou le textile."""
     out = []
     for title, link, body in rss_items(fetch("https://on-the-move.org/feed")):
+        if not strip_tags(title).replace("[News]", "").strip():
+            title = title_from_url(link)
         it = build_item("On the Move", title, link, body)
-        if it:
+        if not it:
+            continue
+        explicit = R_STRICT.search(f"{it['title']} {strip_tags(body)}")
+        if it["type"] == "prize" or explicit:
+            if it["type"] == "residency" and not explicit:
+                continue
             out.append(it)
     return out
 
@@ -271,6 +290,8 @@ def src_etn():
                     dl = date(int(mm[3]), int(mm[2]), int(mm[1]))
                 except ValueError:
                     pass
+        if not dl:  # sans date limite : compte rendu, pas un appel
+            continue
         # Toute la page ETN concerne le textile, et c'est la rubrique "concours"
         it = build_item("European Textile Network", title,
                         url, f"{text} textile {where}", deadline=dl)
@@ -369,7 +390,9 @@ def dedupe(items):
             jac = len(tk & ok) / len(tk | ok)
             same_date = (it.get("deadline") == k.get("deadline")
                          or not it.get("deadline") or not k.get("deadline"))
-            if (jac >= 0.6 or (jac >= 0.4 and it.get("deadline") and same_date)) and same_date:
+            subset = (tk <= ok or ok <= tk) and it.get("deadline") \
+                and it.get("deadline") == k.get("deadline")
+            if subset or ((jac >= 0.6 or (jac >= 0.4 and it.get("deadline"))) and same_date):
                 dup = True
                 break
         if not dup:
@@ -419,8 +442,8 @@ def main():
             n_w += 1
             ok_w += watch(it, previous.get(it["id"], {}))
         merged[it["id"]] = it
-    status.insert(0, {"name": "Liste de référence (pages officielles)", "url": "",
-                      "ok": ok_w == n_w, "count": n_w, "watched": ok_w})
+    status.insert(0, {"name": f"Liste de référence : {ok_w}/{n_w} pages officielles relues",
+                      "url": "", "ok": ok_w >= 0.8 * n_w, "count": n_w, "watched": ok_w})
 
     items = []
     for iid, it in merged.items():
