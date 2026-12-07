@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T14:44:12+00:00",
+ "updated": "2026-12-07T14:47:29+00:00",
  "filterVersion": 4,
  "sources": [
   {
@@ -125,7 +125,9 @@
    ],
    "flags": [],
    "score": 11,
-   "countries": [],
+   "countries": [
+    "GR"
+   ],
    "categories": [
     "competition",
     "textile"
