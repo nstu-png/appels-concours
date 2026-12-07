@@ -255,6 +255,11 @@ def countries_from(*texts):
                     out.append(c)
         if out:
             return out
+    for t in texts[:2]:   # lieu puis titre : un nom de pays écrit tel quel
+        for m in COUNTRY_RX.finditer(t or ""):
+            c = COUNTRY_NAMES[m[1].lower()]
+            if c not in out and c not in ("ONLINE", "INTL"):
+                out.append(c)
     return out
 
 
