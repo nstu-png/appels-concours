@@ -38,7 +38,7 @@ UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
 
 # Changer ce numéro quand les règles de tri changent : les appels gardés des
 # jours précédents sont alors oubliés et recalculés avec les nouvelles règles.
-FILTER_VERSION = 3
+FILTER_VERSION = 4
 
 # Appels sans date limite lisible : gardés au maximum ce nombre de jours
 KEEP_UNDATED_DAYS = 60
@@ -211,13 +211,158 @@ def classify(title, text):
     return {"type": kind, "disciplines": disciplines, "flags": flags, "score": score}
 
 
-def build_item(source, title, url, text, deadline=None):
+# ------------------------------------------------ pays, âge, frais, catégorie
+
+COUNTRY_NAMES = {
+    "belgium": "BE", "belgique": "BE", "belgië": "BE", "france": "FR", "netherlands": "NL",
+    "the netherlands": "NL", "pays-bas": "NL", "germany": "DE", "allemagne": "DE",
+    "luxembourg": "LU", "switzerland": "CH", "suisse": "CH", "austria": "AT", "autriche": "AT",
+    "italy": "IT", "italie": "IT", "spain": "ES", "espagne": "ES", "portugal": "PT",
+    "united kingdom": "GB", "uk": "GB", "england": "GB", "scotland": "GB", "wales": "GB",
+    "royaume-uni": "GB", "ireland": "IE", "irlande": "IE", "denmark": "DK", "sweden": "SE",
+    "norway": "NO", "finland": "FI", "iceland": "IS", "poland": "PL", "pologne": "PL",
+    "czech republic": "CZ", "czechia": "CZ", "slovakia": "SK", "hungary": "HU", "hongrie": "HU",
+    "slovenia": "SI", "slovénie": "SI", "croatia": "HR", "romania": "RO", "bulgaria": "BG",
+    "greece": "GR", "grèce": "GR", "cyprus": "CY", "malta": "MT", "estonia": "EE",
+    "latvia": "LV", "lithuania": "LT", "ukraine": "UA", "serbia": "RS", "türkiye": "TR",
+    "turkey": "TR", "united states": "US", "usa": "US", "u.s.": "US", "états-unis": "US",
+    "canada": "CA", "mexico": "MX", "brazil": "BR", "argentina": "AR", "chile": "CL",
+    "japan": "JP", "japon": "JP", "korea": "KR", "south korea": "KR", "china": "CN",
+    "taiwan": "TW", "india": "IN", "australia": "AU", "new zealand": "NZ",
+    "morocco": "MA", "maroc": "MA", "tunisia": "TN", "egypt": "EG", "south africa": "ZA",
+    "israel": "IL", "united arab emirates": "AE", "singapore": "SG", "thailand": "TH",
+    "online": "ONLINE", "en ligne": "ONLINE", "international": "INTL",
+}
+ISO2 = set(v for v in COUNTRY_NAMES.values() if len(v) == 2)
+COUNTRY_RX = re.compile(r"\b(" + "|".join(sorted((re.escape(k) for k in COUNTRY_NAMES), key=len, reverse=True)) + r")\b", re.I)
+
+
+def countries_from(*texts):
+    """Pays repérés : code ISO en fin de lieu ("Trzic, SI"), nom entre
+    parenthèses ("(Slovenia)") ou nom de pays dans le texte."""
+    out = []
+    for t in texts:
+        if not t:
+            continue
+        for m in re.finditer(r",\s*([A-Z]{2})\b", t):
+            c = "GB" if m[1] == "UK" else m[1]
+            if c in ISO2 and c not in out:
+                out.append(c)
+        for m in re.finditer(r"\(([^()]{2,60})\)", t):
+            for part in re.split(r",|/|&| and | et ", m[1]):
+                c = COUNTRY_NAMES.get(part.strip().lower())
+                if c and c not in out:
+                    out.append(c)
+        if out:
+            return out
+    return out
+
+
+R_AGE_MAX = [
+    re.compile(r"\b(?:under|younger than|below|up to(?: the age of)?|not older than|maximum age(?: of)?|max\.? age|aged? \d{2}\s*(?:-|–|to)\s*)\s*(\d{2})\b", re.I),
+    re.compile(r"\b(\d{2})\s*(?:years? old )?(?:or|and) (?:under|younger)\b", re.I),
+    re.compile(r"\b(?:moins de|jusqu'à|jusqu’à|au plus|âgés? de \d{2}\s*à)\s*(\d{2})\s*ans\b", re.I),
+    re.compile(r"\bU(\d{2})\b"),
+]
+R_AGE_MIN = re.compile(r"\b(\d{2})\s*(?:years|ans)?\s*(?:\+|or older|and older|and over|or over|et plus)|\b(?:over|at least|minimum age(?: of)?|au moins)\s*(\d{2})\b", re.I)
+R_BORN_AFTER = re.compile(r"\bborn (?:after|on or after|in or after)\s*(?:\d{1,2}\s+\w+\s+)?(19\d\d|20\d\d)|\bnés? (?:après|à partir de)\s*(?:le\s*)?(?:\d{1,2}\s+\w+\s+)?(19\d\d|20\d\d)", re.I)
+R_NO_AGE = re.compile(r"no age (?:limit|restriction)|all ages|any age|sans (?:limite|condition) d'âge|sans limite d’âge|tous âges", re.I)
+
+R_FEE_FREE = re.compile(r"no (?:application|entry|submission|participation) fee|free (?:of charge|to apply|to enter|entry|application)|"
+                        r"application is free|entry is free|fee[- ]free|without (?:a )?fee|"
+                        r"gratuit|sans frais|pas de frais|aucun frais", re.I)
+CUR = r"(?:€|eur(?:os?)?|\$|usd|us\$|£|gbp|chf)"
+R_FEE_AMT = re.compile(rf"(?:application|entry|submission|participation|registration|handling)\s+fees?\s*(?:is|of|:)?\s*(?:only\s*)?({CUR}\s?\d+(?:[.,]\d{{1,2}})?|\d+(?:[.,]\d{{1,2}})?\s?{CUR})|"
+                       rf"frais (?:d'inscription|de dossier|de participation|d’inscription)\s*(?:de|:)?\s*(\d+(?:[.,]\d{{1,2}})?\s?{CUR}|{CUR}\s?\d+)", re.I)
+
+
+def age_from(text):
+    """(âge minimum, âge maximum, aucune limite annoncée)."""
+    amax = None
+    for rx in R_AGE_MAX:
+        m = rx.search(text)
+        if m:
+            v = int(m[1])
+            if 16 <= v <= 45:
+                amax = v
+                break
+    if amax is None:
+        m = R_BORN_AFTER.search(text)
+        if m:
+            amax = TODAY.year - int(m[1] or m[2])
+    amin = None
+    m = R_AGE_MIN.search(text)
+    if m:
+        v = int(m[1] or m[2])
+        if 16 <= v <= 30:
+            amin = v
+    return amin, amax, bool(R_NO_AGE.search(text))
+
+
+def fee_from(text):
+    """(gratuit ? True/False/None, montant lu)."""
+    m = R_FEE_AMT.search(text)
+    if m:
+        amt = re.sub(r"\s+", " ", (m[1] or m[2]).strip())
+        if re.fullmatch(r"\D*0+(?:[.,]0+)?\D*", amt):
+            return True, ""
+        return False, amt
+    if R_FEE_FREE.search(text):
+        return True, ""
+    return None, ""
+
+
+CATS = [
+    ("biennial", RX(r"biennial|biennale|biennal|triennial|triennale|quadriennal|quadrennial")),
+    ("fair", RX(r"art fair|\bfair\b|foire|art market|salon\b|kunstbeurs|messe\b")),
+    ("museum", RX(r"museum|musée|museo|curatorial open call|kunsthalle")),
+    ("public", RX(r"public art|art public|commission|1 ?% artistique|percent for art|espace public|public space|mural")),
+    ("festival", RX(r"festival")),
+    ("gallery", RX(r"solo (?:show|exhibition)|group (?:show|exhibition)|exposition (?:personnelle|collective)|gallery|galerie|galleria")),
+    ("competition", RX(r"prize|award|\bprix\b|premio|preis|prijs|competition|concours|contest|wedstrijd")),
+    ("textile", RX(r"textil|fiber|fibre|tapestr|tapisserie|weav|tissage|quilt|embroider|broderie|minitextile|miniartextil")),
+]
+
+
+def categories_from(title, text, kind):
+    blob = f"{title}\n{text}"
+    cats = [c for c, rx in CATS if rx.search(title)]
+    for c, rx in CATS:
+        if c not in cats and c in ("textile", "competition") and rx.search(blob):
+            cats.append(c)
+    if kind == "residency":
+        cats.append("residency")
+    return cats or ["other"]
+
+
+def meta(title, text, kind, where=""):
+    amin, amax, noage = age_from(f"{title}\n{text}")
+    free, fee = fee_from(text)
+    out = {"countries": countries_from(where, title, text[:400]),
+           "categories": categories_from(title, text, kind)}
+    if amin:
+        out["ageMin"] = amin
+    if amax:
+        out["ageMax"] = amax
+    if noage and not amax:
+        out["ageNone"] = True
+    if free is not None:
+        out["feeFree"] = free
+    if fee:
+        out["fee"] = fee
+    return out
+
+
+def build_item(source, title, url, text, deadline=None, where=""):
     title = re.sub(r"^\[(news|nieuws)\]\s*", "", strip_tags(title), flags=re.I).strip()
     text = strip_tags(text)
     cls = classify(title, text)
     if not cls:
         return None
     dl = deadline or find_deadline(text) or find_deadline(title)
+    extra = meta(title, text, cls["type"], where)
+    if extra.get("ageMax"):
+        cls["flags"] = sorted(set(cls["flags"]) | {"age"})
     return {
         "id": make_id(url),
         "title": title,
@@ -227,6 +372,7 @@ def build_item(source, title, url, text, deadline=None):
         "summary": short(text),
         "level": "auto",
         **cls,
+        **extra,
     }
 
 
@@ -298,7 +444,7 @@ def src_etn():
             continue
         # Toute la page ETN concerne le textile, et c'est la rubrique "concours"
         it = build_item("European Textile Network", title,
-                        url, f"{text} textile {where}", deadline=dl)
+                        url, f"{text} textile {where}", deadline=dl, where=where)
         if it:
             if it["type"] in ("exhibition", "other"):
                 it["type"] = "prize"
@@ -338,6 +484,9 @@ def load_curated():
         it["curated"] = True
         it.setdefault("flags", [])
         it.setdefault("level", "solid")
+        if not it.get("categories"):
+            it["categories"] = categories_from(it["title"], it.get("note_en", ""), it.get("type", ""))
+        it.setdefault("countries", [])
         it["score"] = {"reference": 30, "solid": 20, "visibility": 10}.get(it["level"], 15)
     return items
 

@@ -15,7 +15,17 @@
     "note_en": "The world's oldest open-submission exhibition, established and emerging artists, international entries accepted. 2027 dates not yet published. For reference, in 2026: entries 7 January to 11 February, or earlier if the 18,000-entry cap is reached.",
     "lastDeadline": "2026-02-11",
     "opensNote_fr": "En 2026, inscriptions du 7 janvier au 11 février.",
-    "opensNote_en": "In 2026, entries ran from 7 January to 11 February."
+    "opensNote_en": "In 2026, entries ran from 7 January to 11 February.",
+    "countries": [
+      "GB"
+    ],
+    "categories": [
+      "museum",
+      "competition"
+    ],
+    "feeFree": false,
+    "fee_fr": "40 GBP par œuvre (une ou deux œuvres)",
+    "fee_en": "GBP 40 per work (one or two works)"
   },
   {
     "title": "Salon Réalités Nouvelles (Paris, art abstrait)",
@@ -30,7 +40,13 @@
     "level": "reference",
     "watch": true,
     "note_fr": "Le salon de l'abstraction à Paris depuis 1946, une œuvre par artiste. L'édition 2026 (80e) a réuni 120 artistes du 5 au 8 novembre 2026. Modalités pour exposer (sélection, adhésion à l'association) à vérifier auprès du salon.",
-    "note_en": "The Paris salon of abstraction since 1946, one work per artist. The 2026 edition (80th) gathered 120 artists from 5 to 8 November 2026. How to exhibit (selection, association membership) to be checked with the salon."
+    "note_en": "The Paris salon of abstraction since 1946, one work per artist. The 2026 edition (80th) gathered 120 artists from 5 to 8 November 2026. How to exhibit (selection, association membership) to be checked with the salon.",
+    "countries": [
+      "FR"
+    ],
+    "categories": [
+      "fair"
+    ]
   },
   {
     "title": "Académie royale de Belgique, concours annuel de la Classe des Arts (thème : la peinture)",
@@ -45,7 +61,13 @@
     "level": "reference",
     "watch": true,
     "note_fr": "Pour l'édition 2025-2027, les prix de création récompensent la peinture. Ouvert à toutes les nationalités. Dépôt anonyme (devise et enveloppe fermée) au Palais des Académies, Bruxelles. Montant du prix et règlement à confirmer sur le site de l'Académie.",
-    "note_en": "For the 2025-2027 edition, the creative prizes are for painting. Open to all nationalities. Anonymous submission (motto and sealed envelope) at the Palais des Académies, Brussels. Prize amount and rules to be confirmed on the Academy's website."
+    "note_en": "For the 2025-2027 edition, the creative prizes are for painting. Open to all nationalities. Anonymous submission (motto and sealed envelope) at the Palais des Académies, Brussels. Prize amount and rules to be confirmed on the Academy's website.",
+    "countries": [
+      "BE"
+    ],
+    "categories": [
+      "competition"
+    ]
   },
   {
     "title": "Loewe Foundation Craft Prize",
@@ -61,7 +83,16 @@
     "watch": true,
     "note_fr": "Un des prix les plus prestigieux pour l'artisanat contemporain : 50 000 EUR au premier prix, 30 œuvres présélectionnées exposées. Ouvert aux créateurs de 18 ans et plus. L'édition 2027 a fermé le 15 octobre 2026 : prochaine édition à surveiller.",
     "note_en": "One of the most prestigious prizes for contemporary craft: EUR 50,000 first prize, 30 shortlisted works exhibited. Open to makers aged 18 and over. The 2027 edition closed on 15 October 2026: next edition to watch.",
-    "lastDeadline": "2026-10-15"
+    "lastDeadline": "2026-10-15",
+    "countries": [
+      "IT"
+    ],
+    "categories": [
+      "competition"
+    ],
+    "ageMin": 18,
+    "country_note_fr": "Remise du prix et exposition à Milan pour l'édition 2027",
+    "country_note_en": "Award and exhibition in Milan for the 2027 edition"
   },
   {
     "title": "Prix Liliane Bettencourt pour l'Intelligence de la Main 2027",
@@ -77,7 +108,13 @@
     "watch": true,
     "note_fr": "Grand prix français des métiers d'art, créé en 1999, trois récompenses (Talents, Dialogues, Parcours). Appel 2027 ouvert jusqu'au 10 mars selon les-aides.fr. À vérifier : conditions liées à une activité en France (atelier en Provence ?) et place du fiber art dans le cadre « métiers d'art ».",
     "note_en": "Major French prize for fine crafts, created in 1999, three awards (Talents, Dialogues, Parcours). 2027 call open until 10 March according to les-aides.fr. To check: conditions linked to activity in France (Provence studio?) and whether fiber art fits the fine-crafts scope.",
-    "opens": "2026-10-08"
+    "opens": "2026-10-08",
+    "countries": [
+      "FR"
+    ],
+    "categories": [
+      "competition"
+    ]
   },
   {
     "title": "Prix européen des Arts appliqués (BeCraft, Mons)",
@@ -92,7 +129,13 @@
     "level": "reference",
     "watch": true,
     "note_fr": "Prix belge de référence pour les arts appliqués, exposition aux Anciens Abattoirs de Mons. Ouvert aux créateurs résidant dans l'Union douanière de l'UE. Éditions précédentes : 2018, 2021, 2024. Prochaine édition pas encore annoncée.",
-    "note_en": "Leading Belgian prize for applied arts, exhibition at the Anciens Abattoirs in Mons. Open to makers living in the EU Customs Union. Previous editions: 2018, 2021, 2024. Next edition not yet announced."
+    "note_en": "Leading Belgian prize for applied arts, exhibition at the Anciens Abattoirs in Mons. Open to makers living in the EU Customs Union. Previous editions: 2018, 2021, 2024. Next edition not yet announced.",
+    "countries": [
+      "BE"
+    ],
+    "categories": [
+      "competition"
+    ]
   },
   {
     "title": "Triennale internationale du textile de Łódź",
@@ -108,7 +151,15 @@
     "watch": true,
     "note_fr": "La plus ancienne triennale textile (depuis 1975). Pour la 18e édition, l'appel courait du 17 octobre 2024 au 31 janvier 2025. Prochaine édition pas encore annoncée.",
     "note_en": "The oldest textile triennial (since 1975). For the 18th edition, the call ran from 17 October 2024 to 31 January 2025. Next edition not yet announced.",
-    "lastDeadline": "2025-01-31"
+    "lastDeadline": "2025-01-31",
+    "countries": [
+      "PL"
+    ],
+    "categories": [
+      "biennial",
+      "textile",
+      "museum"
+    ]
   },
   {
     "title": "Miniartextil (Côme)",
@@ -124,7 +175,13 @@
     "watch": true,
     "note_fr": "Exposition internationale d'art textile fondée en 1991. Chaque année, un jury retient 54 mini-textiles (20 cm de côté maximum) parmi les œuvres reçues par appel ouvert. En 2023, l'appel fermait le 30 avril. Appel suivant pas encore publié.",
     "note_en": "International textile art exhibition founded in 1991. Each year a jury selects 54 mini-textiles (20 cm per side maximum) from an open call. In 2023 the call closed on 30 April. Next call not yet published.",
-    "lastDeadline": "2023-04-30"
+    "lastDeadline": "2023-04-30",
+    "countries": [
+      "IT"
+    ],
+    "categories": [
+      "textile"
+    ]
   },
   {
     "title": "International Triennial of Textile Arts 2027 (Hongrie), « Interwoven Generation »",
@@ -139,7 +196,15 @@
     "level": "solid",
     "watch": true,
     "note_fr": "Triennale internationale. Œuvres réalisées entre 2024 et 2027, en matière fibreuse (tissage, filage ou techniques proches), 2,5 m maximum par côté. Catégories : textile mural et spatial, design textile, miniature. Frais et lieu d'exposition : non précisés sur la page source.",
-    "note_en": "International triennial. Works made 2024 to 2027, in fibrous material (weaving, spinning or related techniques), 2.5 m maximum per side. Categories: wall and spatial textile, textile design, miniature. Fee and venue: not stated on the source page."
+    "note_en": "International triennial. Works made 2024 to 2027, in fibrous material (weaving, spinning or related techniques), 2.5 m maximum per side. Categories: wall and spatial textile, textile design, miniature. Fee and venue: not stated on the source page.",
+    "countries": [
+      "HU"
+    ],
+    "categories": [
+      "biennial",
+      "textile",
+      "museum"
+    ]
   },
   {
     "title": "Textile Art Biennial BIEN 2027 (Slovénie)",
@@ -153,7 +218,17 @@
     ],
     "level": "solid",
     "note_fr": "Biennale internationale, thème « Traces of Grace ». Trois œuvres de moins de trois ans, dépôt en ligne uniquement. Prix principal : résidence de 4 semaines à Kranj (2028 ou 2029). Exposition du 29 mai au 14 août 2027. Frais de dossier : à vérifier.",
-    "note_en": "International biennial, theme \"Traces of Grace\". Three works under three years old, online submission only. Main award: 4-week residency in Kranj (2028 or 2029). Exhibition 29 May to 14 August 2027. Fee: to be checked."
+    "note_en": "International biennial, theme \"Traces of Grace\". Three works under three years old, online submission only. Main award: 4-week residency in Kranj (2028 or 2029). Exhibition 29 May to 14 August 2027. Fee: to be checked.",
+    "countries": [
+      "SI"
+    ],
+    "categories": [
+      "biennial",
+      "textile"
+    ],
+    "ageNone": true,
+    "fee_fr": "Non précisé ; exonération pour les étudiants et les artistes en danger",
+    "fee_en": "Not stated; waived for students and artists at risk"
   },
   {
     "title": "Contextile, biennale d'art textile contemporain (Guimarães)",
@@ -169,7 +244,17 @@
     "watch": true,
     "note_fr": "Biennale internationale au Portugal. En 2026, l'exposition internationale a retenu 50 œuvres de 50 artistes, frais d'inscription de 20 EUR, appel clos le 7 mars 2026. Prochaine édition pas encore annoncée.",
     "note_en": "International biennial in Portugal. In 2026 the international exhibition selected 50 works by 50 artists, EUR 20 entry fee, call closed on 7 March 2026. Next edition not yet announced.",
-    "lastDeadline": "2026-03-07"
+    "lastDeadline": "2026-03-07",
+    "countries": [
+      "PT"
+    ],
+    "categories": [
+      "biennial",
+      "textile"
+    ],
+    "feeFree": false,
+    "fee_fr": "20 EUR (édition 2026)",
+    "fee_en": "EUR 20 (2026 edition)"
   },
   {
     "title": "Interwoven : résidences textiles 2027 (Irlande, Normandie, Brighton)",
@@ -183,7 +268,16 @@
     ],
     "level": "solid",
     "note_fr": "Résidence (pas un concours). Ouverte aux artistes basés notamment en France ou en Flandre (Bruxelles n'est pas citée : à vérifier avec l'atelier en Provence). Bourse de 2 000 EUR pour le mois et 500 EUR de production, voyage et logement couverts.",
-    "note_en": "Residency (not a competition). Open to artists based in France or Flanders among others (Brussels is not listed: check with the Provence studio). EUR 2,000 bursary for the month plus EUR 500 production, travel and accommodation covered."
+    "note_en": "Residency (not a competition). Open to artists based in France or Flanders among others (Brussels is not listed: check with the Provence studio). EUR 2,000 bursary for the month plus EUR 500 production, travel and accommodation covered.",
+    "countries": [
+      "FR",
+      "IE",
+      "GB"
+    ],
+    "categories": [
+      "residency",
+      "textile"
+    ]
   },
   {
     "title": "Jackson's Art Prize 2027",
@@ -198,7 +292,17 @@
     "level": "visibility",
     "note_fr": "Grand concours international ouvert à tous (16 280 candidatures en 2026) : bonne visibilité, moins de prestige. Premier prix 6 000 GBP. Inscription 5 GBP jusqu'au 10 janvier, puis 6,50 GBP. Exposition à l'Affordable Art Fair Hampstead et à la Bankside Gallery (Londres).",
     "note_en": "Large international open competition (16,280 entries in 2026): good visibility, less prestige. First prize GBP 6,000. Entry GBP 5 until 10 January, then GBP 6.50. Shown at Affordable Art Fair Hampstead and Bankside Gallery (London).",
-    "opens": "2026-11-10"
+    "opens": "2026-11-10",
+    "countries": [
+      "GB"
+    ],
+    "categories": [
+      "competition"
+    ],
+    "ageNone": true,
+    "feeFree": false,
+    "fee_fr": "5 GBP par œuvre jusqu'au 10 janvier, puis 6,50 GBP",
+    "fee_en": "GBP 5 per work until 10 January, then GBP 6.50"
   },
   {
     "title": "Fiber Art Now : Faces + Figures",
@@ -213,7 +317,17 @@
     "level": "visibility",
     "note_fr": "Appel d'un magazine américain d'art textile, du 1er novembre au 7 décembre 2026. Exposition au Springfield Museum of Art (Ohio), du 29 septembre 2028 au 6 mai 2029. Éligibilité internationale et frais : voir le règlement.",
     "note_en": "Call by a US fiber art magazine, 1 November to 7 December 2026. Exhibition at Springfield Museum of Art (Ohio), 29 September 2028 to 6 May 2029. International eligibility and fee: see the prospectus.",
-    "opens": "2026-11-01"
+    "opens": "2026-11-01",
+    "countries": [
+      "US"
+    ],
+    "categories": [
+      "textile",
+      "museum"
+    ],
+    "fee_fr": "Payant, montant indiqué dans le règlement (réduction pour les abonnés)",
+    "fee_en": "Fee charged, amount in the prospectus (discount for subscribers)",
+    "feeFree": false
   },
   {
     "title": "Fiber Art Now : Fiber Reimagined V",
@@ -228,6 +342,16 @@
     "level": "visibility",
     "note_fr": "Appel d'un magazine américain d'art textile, du 1er février au 10 mars 2027. Exposition à la Gallery at Pennsylvania College of Technology, du 6 juin au 28 juillet 2027. Éligibilité internationale et frais : voir le règlement.",
     "note_en": "Call by a US fiber art magazine, 1 February to 10 March 2027. Exhibition at the Gallery at Pennsylvania College of Technology, 6 June to 28 July 2027. International eligibility and fee: see the prospectus.",
-    "opens": "2027-02-01"
+    "opens": "2027-02-01",
+    "countries": [
+      "US"
+    ],
+    "categories": [
+      "textile",
+      "gallery"
+    ],
+    "fee_fr": "Payant, montant indiqué dans le règlement (réduction pour les abonnés)",
+    "fee_en": "Fee charged, amount in the prospectus (discount for subscribers)",
+    "feeFree": false
   }
 ]

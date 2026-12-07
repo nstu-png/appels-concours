@@ -82,6 +82,14 @@
   .st.closed{color:#aaa}
   .cal .lvl{margin-top:4px}
   .cal tr.sep td{padding:22px 10px 8px;font:400 11px var(--sans);letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid #ccc;cursor:default}
+  .facts{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font:400 13px var(--sans);color:var(--text)}
+  .facts span b{font-weight:700;color:var(--ink)}
+  .facts .unk{color:var(--muted)}
+  .cal .fx{margin-top:3px;font:400 12px var(--sans);color:var(--muted)}
+  .row select.f{font:400 13px var(--sans);padding:7px 10px;border-radius:0;max-width:260px}
+  .platforms{display:grid;gap:12px;text-align:left;max-width:640px;margin:0 auto 24px}
+  .platforms div{border-top:1px solid var(--line);padding-top:10px}
+  .platforms a{font:600 18px var(--serif)}
   .entry{margin-top:8px;font:700 13px var(--sans);letter-spacing:.3px;color:var(--ink)}
   .entry.off{color:#aaa;font-weight:400}
   .card.flash{animation:flash 1.6s ease}
@@ -211,10 +219,29 @@
         <summary data-i18n="refine"></summary>
         <div class="more-in">
         <div class="row"><span class="lbl" data-i18n="lblType"></span>
-          <button class="chip" data-type="prize"></button>
-          <button class="chip" data-type="exhibition"></button>
-          <button class="chip" data-type="residency"></button>
-          <button class="chip" data-type="other"></button>
+          <button class="chip" data-cat="gallery"></button>
+          <button class="chip" data-cat="fair"></button>
+          <button class="chip" data-cat="biennial"></button>
+          <button class="chip" data-cat="museum"></button>
+          <button class="chip" data-cat="competition"></button>
+          <button class="chip" data-cat="textile"></button>
+          <button class="chip" data-cat="public"></button>
+          <button class="chip" data-cat="festival"></button>
+          <button class="chip" data-cat="residency"></button>
+          <button class="chip" data-cat="other"></button>
+        </div>
+        <div class="row"><span class="lbl" data-i18n="lblCountry"></span>
+          <select class="f" id="fCountry"></select>
+        </div>
+        <div class="row"><span class="lbl" data-i18n="lblFee"></span>
+          <select class="f" id="fFee">
+            <option value="all" data-i18n="feeAll"></option>
+            <option value="free" data-i18n="feeFreeOnly"></option>
+            <option value="paid" data-i18n="feePaidOnly"></option>
+          </select>
+        </div>
+        <div class="row"><span class="lbl" data-i18n="lblAge"></span>
+          <label class="check"><input type="checkbox" id="hideYoung" checked> <span data-i18n="hideYoung"></span></label>
         </div>
         <div class="row"><span class="lbl" data-i18n="lblLevel"></span>
           <button class="chip" data-level="reference"></button>
@@ -273,6 +300,9 @@
       <p data-i18n="about1"></p>
       <p data-i18n="about2"></p>
       <p data-i18n-html="about3"></p>
+      <h2 data-i18n="platTitle"></h2>
+      <p data-i18n="platIntro"></p>
+      <div class="platforms" id="platforms"></div>
       <h2 data-i18n="srcTitle"></h2>
       <div class="srcs" id="srcs"></div>
       <p class="src" id="updated"></p>
@@ -295,7 +325,14 @@ const T = {
     tabCalls:"Appels", tabTrack:"Mon suivi", tabAbout:"À propos",
     search:"Rechercher (mot, pays, organisateur…)",
     sortDeadline:"Trier par date limite", sortScore:"Trier par pertinence", sortNew:"Les plus récents d'abord",
-    lblType:"Type", lblDisc:"Discipline", lblLevel:"Niveau", refine:"Affiner la liste",
+    lblType:"Type d'opportunité", lblDisc:"Discipline", lblLevel:"Niveau", refine:"Affiner la liste",
+    lblCountry:"Pays", lblFee:"Frais", lblAge:"Âge",
+    allCountries:"Tous les pays", feeAll:"Avec ou sans frais", feeFreeOnly:"Gratuits uniquement", feePaidOnly:"Payants uniquement",
+    hideYoung:"Masquer les appels avec un âge maximum (réservés aux jeunes)",
+    c_gallery:"Galeries", c_fair:"Foires et salons", c_biennial:"Biennales", c_museum:"Musées", c_competition:"Concours et prix",
+    c_textile:"Art textile", c_public:"Espaces publics", c_festival:"Festivals", c_residency:"Résidences", c_other:"Autres",
+    fxCountry:"Pays", fxAge:"Âge", fxFee:"Frais", unknown:"non précisé",
+    ageMax:n=>`jusqu'à ${n} ans`, ageMin:n=>`dès ${n} ans`, ageNone:"sans limite", feeFree:"gratuit", feePaid:"payant", online:"En ligne", intl:"International",
     calTitle:"Calendrier des inscriptions", calSub:"Toutes les dates d'un coup d'œil, de la plus proche à la plus lointaine. Cliquez sur une ligne pour voir le détail.",
     colDeadline:"Date limite", colOpens:"Ouverture", colCall:"Concours", colStatus:"Inscriptions",
     stOpen:"Ouvertes", stOpens:d=>`Ouvrent le ${d}`, stDetected:"Date repérée, à vérifier", stClosed:"Fermées", stUnknown:"Pas encore annoncées",
@@ -308,6 +345,11 @@ const T = {
     pageUpd:"Page officielle modifiée", closedNote:"Dernière édition close, prochaine à surveiller",
     t_prize:"Concours & prix", t_exhibition:"Expositions", t_residency:"Résidences", t_other:"Autres",
     d_painting:"Peinture", d_textile:"Textile",
+    platTitle:"Autres plateformes à consulter",
+    platIntro:"Ces plateformes ne peuvent pas être lues par le robot (abonnement ou page qui se construit dans le navigateur). Elles sont à ouvrir de temps en temps.",
+    plat_artenda:"Recense les open calls du monde entier (prix, résidences, expositions, art public), avec pour chacun les conditions d'âge, les frais et le lieu. Abonnement : 30 jours gratuits, puis 3,49 € par mois.",
+    plat_cafe:"Plateforme américaine de candidature (CaFÉ) : surtout des concours, foires et commandes aux États-Unis, presque toujours payants.",
+    plat_nyfa:"Tableau d'opportunités de la New York Foundation for the Arts : appels, prix et résidences, surtout aux États-Unis.",
     hideIgnored:"Masquer « Pas pour moi »", hideFlagged:"Masquer les éligibilités douteuses", onlyNew:"Nouveaux (7 derniers jours)",
     stCount:n=>`<b>${n}</b> appel${n>1?"s":""} affiché${n>1?"s":""}`,
     stSoon:n=>`<b>${n}</b> se termine${n>1?"nt":""} dans les 14 jours`,
@@ -331,7 +373,7 @@ const T = {
     imported:"Suivi importé.", importErr:"Fichier non reconnu.",
     aboutTitle:"Comment ça marche",
     about1:"La liste repose d'abord sur une sélection de grands rendez-vous (prix, biennales, salons) classés par niveau : Référence, Solide, Visibilité. Chaque matin, un robot relit leur page officielle pour repérer une nouvelle date, et consulte deux sources sérieuses (European Textile Network et On the Move) pour signaler d'autres appels en peinture ou textile, marqués « Veille auto ».",
-    about2:"Le tri est automatique, à partir de mots-clés : il peut laisser passer un appel hors sujet ou en écarter un bon. Les badges « Limite d'âge ? » et « Réservé à un pays ? » signalent un doute, à vérifier dans le règlement. Les appels marqués « Sélection vérifiée » ont été contrôlés à la main à la date indiquée.",
+    about2:"Le tri est automatique, à partir de mots-clés : il peut laisser passer un appel hors sujet ou en écarter un bon. Pour les appels de la veille automatique, le pays, la limite d'âge et les frais sont lus dans le texte de l'annonce : « non précisé » veut dire que l'annonce n'en parle pas, pas que c'est gratuit ou ouvert à tous. Les badges « Limite d'âge ? » et « Réservé à un pays ? » signalent un doute, à vérifier dans le règlement. Les appels marqués « Sélection vérifiée » ont été contrôlés à la main à la date indiquée.",
     about3:"<b>Avant de candidater, lisez toujours le règlement officiel</b> (dates, frais d'inscription, conditions, droits sur les œuvres) sur le site de l'organisateur.",
     srcTitle:"Sources consultées",
     srcOk:n=>`${n} appel${n>1?"s":""} retenu${n>1?"s":""} au dernier passage`, srcKo:"indisponible au dernier passage",
@@ -346,7 +388,14 @@ const T = {
     tabCalls:"Calls", tabTrack:"My tracking", tabAbout:"About",
     search:"Search (word, country, organiser…)",
     sortDeadline:"Sort by deadline", sortScore:"Sort by relevance", sortNew:"Newest first",
-    lblType:"Type", lblDisc:"Discipline", lblLevel:"Level", refine:"Refine the list",
+    lblType:"Type of opportunity", lblDisc:"Discipline", lblLevel:"Level", refine:"Refine the list",
+    lblCountry:"Country", lblFee:"Fee", lblAge:"Age",
+    allCountries:"All countries", feeAll:"With or without fee", feeFreeOnly:"Free only", feePaidOnly:"Paid only",
+    hideYoung:"Hide calls with a maximum age (reserved for young artists)",
+    c_gallery:"Galleries", c_fair:"Fairs & salons", c_biennial:"Biennials", c_museum:"Museums", c_competition:"Competitions & prizes",
+    c_textile:"Textile art", c_public:"Public art", c_festival:"Festivals", c_residency:"Residencies", c_other:"Other",
+    fxCountry:"Country", fxAge:"Age", fxFee:"Fee", unknown:"not stated",
+    ageMax:n=>`up to ${n}`, ageMin:n=>`${n} and over`, ageNone:"no limit", feeFree:"free", feePaid:"fee charged", online:"Online", intl:"International",
     calTitle:"Submission calendar", calSub:"All dates at a glance, from the nearest to the furthest. Click a row to see the details.",
     colDeadline:"Deadline", colOpens:"Opens", colCall:"Call", colStatus:"Entries",
     stOpen:"Open", stOpens:d=>`Open on ${d}`, stDetected:"Date spotted, to check", stClosed:"Closed", stUnknown:"Not announced yet",
@@ -359,6 +408,11 @@ const T = {
     pageUpd:"Official page updated", closedNote:"Last edition closed, next one to watch",
     t_prize:"Competitions & prizes", t_exhibition:"Exhibitions", t_residency:"Residencies", t_other:"Other",
     d_painting:"Painting", d_textile:"Textile",
+    platTitle:"Other platforms to check",
+    platIntro:"The robot cannot read these platforms (subscription, or pages built in the browser). Open them from time to time.",
+    plat_artenda:"Lists open calls worldwide (prizes, residencies, exhibitions, public art), each with its age conditions, fee and location. Subscription: 30 days free, then EUR 3.49 a month.",
+    plat_cafe:"US application platform (CaFÉ): mostly competitions, fairs and commissions in the United States, nearly always with a fee.",
+    plat_nyfa:"New York Foundation for the Arts opportunities board: calls, prizes and residencies, mostly in the United States.",
     hideIgnored:"Hide \"Not for me\"", hideFlagged:"Hide doubtful eligibility", onlyNew:"New (last 7 days)",
     stCount:n=>`<b>${n}</b> call${n>1?"s":""} shown`,
     stSoon:n=>`<b>${n}</b> closing within 14 days`,
@@ -404,7 +458,10 @@ const store={
 let lang=store.get("ddb_lang",(navigator.language||"fr").toLowerCase().startsWith("fr")?"fr":"en");
 let track=store.get("ddb_track",{});      // id -> {status, note}
 let custom=store.get("ddb_custom",[]);    // appels ajoutés à la main
-const state={types:new Set(["prize","exhibition","other"]),discs:new Set(["painting","textile"]),levels:new Set(["reference","solid","visibility","auto"])};
+const BIRTH_YEAR=1966; // Dominique de Bellefroid, d'après sa biographie
+const CATS=["gallery","fair","biennial","museum","competition","textile","public","festival","residency","other"];
+const PLATFORMS=[["Artenda","https://artenda.net/","plat_artenda"],["CaFÉ (CallForEntry)","https://www.callforentry.org/","plat_cafe"],["NYFA Opportunities","https://www.nyfa.org/opportunities/","plat_nyfa"]];
+const state={cats:new Set(CATS.filter(c=>c!=="residency")),types:new Set(["prize","exhibition","other"]),discs:new Set(["painting","textile"]),levels:new Set(["reference","solid","visibility","auto"])};
 
 const DATA=window.CALLS_DATA||{updated:null,sources:[],items:[]};
 const today=new Date();today.setHours(0,0,0,0);
@@ -413,6 +470,40 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const daysLeft=iso=>iso?Math.round((new Date(iso+"T00:00:00")-today)/864e5):null;
 const isNew=it=>it.firstSeen&&((today-new Date(it.firstSeen.slice(0,10)+"T00:00:00"))/864e5)<=7;
 const fmt=(iso,opts)=>new Intl.DateTimeFormat(lang==="fr"?"fr-BE":"en-GB",opts).format(new Date(iso+"T00:00:00"));
+
+const TYPE2CAT={prize:"competition",exhibition:"gallery",residency:"residency",other:"other"};
+const catsOf=it=>(it.categories&&it.categories.length)?it.categories:[TYPE2CAT[it.type]||"other"];
+let regionNames=null;
+function countryName(c){
+  if(c==="ONLINE")return t("online"); if(c==="INTL")return t("intl");
+  try{regionNames=regionNames&&regionNames.lang===lang?regionNames:Object.assign(new Intl.DisplayNames([lang==="fr"?"fr-BE":"en-GB"],{type:"region"}),{lang});return regionNames.of(c)||c}catch(e){return c}
+}
+const countriesTxt=it=>(it.countries||[]).map(countryName).join(", ");
+function ageTxt(it){
+  if(it.ageMax)return t("ageMax")(it.ageMax);
+  if(it.ageMin)return t("ageMin")(it.ageMin);
+  if(it.ageNone)return t("ageNone");
+  return "";
+}
+function feeTxt(it){
+  const own=lang==="fr"?it.fee_fr:it.fee_en; if(own)return own;
+  if(it.feeFree===true)return t("feeFree");
+  if(it.fee)return it.fee;
+  if(it.feeFree===false)return t("feePaid");
+  return "";
+}
+const tooYoungOnly=it=>it.ageMax&&it.ageMax<(today.getFullYear()-BIRTH_YEAR);
+function facts(it){
+  const f=(k,v)=>`<span>${esc(t(k))} : ${v?`<b>${esc(v)}</b>`:`<i class="unk">${esc(t("unknown"))}</i>`}</span>`;
+  return `<div class="facts">${f("fxCountry",countriesTxt(it))}${f("fxAge",ageTxt(it))}${f("fxFee",feeTxt(it))}</div>`;
+}
+function fillCountries(){
+  const sel=document.getElementById("fCountry"); const cur=sel.value||"all";
+  const set=new Set(); DATA.items.forEach(it=>(it.countries||[]).forEach(c=>set.add(c)));
+  const list=[...set].map(c=>[c,countryName(c)]).sort((a,b)=>a[1].localeCompare(b[1],lang));
+  sel.innerHTML=`<option value="all">${esc(t("allCountries"))}</option>`+list.map(([c,n])=>`<option value="${esc(c)}">${esc(n)}</option>`).join("");
+  sel.value=[...sel.options].some(o=>o.value===cur)?cur:"all";
+}
 
 function allItems(){
   const own=custom.map(c=>({...c,mine:true,disciplines:c.disciplines||[],flags:[],score:25,level:"mine"}));
@@ -428,6 +519,8 @@ function applyLang(){
   document.querySelectorAll("[data-i18n-ph]").forEach(e=>e.placeholder=t(e.dataset.i18nPh));
   document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
   document.querySelectorAll("[data-type]").forEach(b=>{b.textContent=t("t_"+b.dataset.type);b.classList.toggle("on",state.types.has(b.dataset.type))});
+  document.querySelectorAll("[data-cat]").forEach(b=>{b.textContent=t("c_"+b.dataset.cat);b.classList.toggle("on",state.cats.has(b.dataset.cat))});
+  fillCountries();
   document.querySelectorAll("[data-disc]").forEach(b=>{b.textContent=t("d_"+b.dataset.disc);b.classList.toggle("on",state.discs.has(b.dataset.disc))});
   document.querySelectorAll("[data-level]").forEach(b=>{b.textContent=t("l_"+b.dataset.level);b.classList.toggle("on",state.levels.has(b.dataset.level))});
   renderAll();
@@ -459,7 +552,7 @@ function renderCal(items){
     return `<tr class="r${n!==null&&n<=14?" soonrow":""}" data-goto="${esc(it.id)}">
       <td class="dlc"><div class="dl">${dl?esc(fmt(dl,{day:"numeric",month:"short",year:"numeric"}))+`<small>${esc(t("days")(n))}</small>`:"—"}</div></td>
       <td class="op" data-l="${esc(t("colOpens"))}">${it.opens&&dl?esc(fmt(it.opens,{day:"numeric",month:"short"})):""}</td>
-      <td class="nmc"><div class="nm">${esc(it.title)}</div>${lv}</td>
+      <td class="nmc"><div class="nm">${esc(it.title)}</div>${(()=>{const x=[countriesTxt(it),feeTxt(it)?t("fxFee")+" : "+feeTxt(it):"",ageTxt(it)?t("fxAge")+" : "+ageTxt(it):""].filter(Boolean).join(" · ");return x?`<div class="fx">${esc(x)}</div>`:""})()}${lv}</td>
       <td class="stc"><span class="st ${e.k}">${esc(e.st)}</span></td></tr>`;
   };
   document.getElementById("cal").innerHTML=!items.length?"":
@@ -477,7 +570,7 @@ function card(it){
   const recent=it.pageChanged&&((today-new Date(it.pageChanged+"T00:00:00"))/864e5)<=14;
   const badges=[
     it.level&&it.level!=="mine"?`<span class="b lv-${it.level}">${esc(t("l_"+it.level))}</span>`:"",
-    `<span class="b ${it.type}">${esc(t("t_"+it.type))}</span>`,
+    ...catsOf(it).filter(c=>!(c==="textile"&&(it.disciplines||[]).includes("textile"))).map(c=>`<span class="b ${c==="residency"?"residency":(c==="competition"?"prize":"exhibition")}">${esc(t("c_"+c))}</span>`),
     recent?`<span class="b upd">${esc(t("pageUpd"))}</span>`:"",
     ...(it.disciplines||[]).map(d=>`<span class="b ${d}">${esc(t("d_"+d))}</span>`),
     isNew(it)&&!it.mine?`<span class="b new">${esc(t("isNew"))}</span>`:"",
@@ -498,6 +591,7 @@ function card(it){
       <h3>${it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>`:esc(it.title)}</h3>
       ${it.source?`<div class="src">${esc(t("src"))}${esc(it.source)}${it.verified?" ("+esc(t("verifiedOn")(fmt(it.verified,{day:"numeric",month:"long",year:"numeric"})))+")":""}</div>`:""}
       ${(()=>{const e=entryInfo(it);return `<div class="entry${e.off?" off":""}">${esc(e.line)}</div>`})()}
+      ${it.mine?"":facts(it)}
       ${txt}${extra}
       <div class="actions">
         ${statusSelect(it.id)}
@@ -516,14 +610,19 @@ function filtered(){
   const hideIgnored=document.getElementById("hideIgnored").checked;
   const hideFlagged=document.getElementById("hideFlagged").checked;
   const onlyNew=document.getElementById("onlyNew").checked;
+  const country=document.getElementById("fCountry").value||"all", fee=document.getElementById("fFee").value, hideYoung=document.getElementById("hideYoung").checked;
   let items=allItems().filter(it=>{
-    if(!state.types.has(it.type))return false;
+    if(!catsOf(it).some(c=>state.cats.has(c)))return false;
+    if(country!=="all"&&!(it.countries||[]).includes(country))return false;
+    if(fee==="free"&&it.feeFree!==true)return false;
+    if(fee==="paid"&&it.feeFree!==false&&!it.fee)return false;
+    if(hideYoung&&tooYoungOnly(it))return false;
     if(it.level&&it.level!=="mine"&&!state.levels.has(it.level))return false;
     if(it.disciplines&&it.disciplines.length&&!it.disciplines.some(d=>state.discs.has(d)))return false;
     if(hideIgnored&&(track[it.id]||{}).status==="ignored")return false;
     if(hideFlagged&&(it.flags||[]).length)return false;
     if(onlyNew&&!isNew(it))return false;
-    if(q&&!(`${it.title} ${it.summary||""} ${it.source||""} ${it.note_fr||""} ${it.note_en||""} ${it.note||""}`).toLowerCase().includes(q))return false;
+    if(q&&!(`${it.title} ${countriesTxt(it)} ${it.summary||""} ${it.source||""} ${it.note_fr||""} ${it.note_en||""} ${it.note||""}`).toLowerCase().includes(q))return false;
     return true;
   });
   const sort=document.getElementById("sort").value;
@@ -565,6 +664,7 @@ function renderTrack(){
 
 function renderAbout(){
   const srcs=(DATA.sources||[]).map(s=>`<div><span class="dot${s.ok?"":" ko"}"></span>${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`:esc(s.name)}<span class="src">${s.ok?esc(t("srcOk")(s.count)):esc(t("srcKo"))}</span></div>`).join("");
+  document.getElementById("platforms").innerHTML=PLATFORMS.map(([n,u,k])=>`<div><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a><p>${esc(t(k))}</p></div>`).join("");
   document.getElementById("srcs").innerHTML=srcs||`<div><span class="dot"></span>${esc(t("curatedSrc"))}</div>`;
   document.getElementById("updated").textContent=DATA.updated?t("updated")(new Intl.DateTimeFormat(lang==="fr"?"fr-BE":"en-GB",{dateStyle:"long",timeStyle:"short"}).format(new Date(DATA.updated))):"";
 }
@@ -603,6 +703,7 @@ document.addEventListener("click",e=>{
     document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="p-"+el.dataset.tab));
     renderAll();return}
   if(el.dataset.type){const k=el.dataset.type;state.types.has(k)?state.types.delete(k):state.types.add(k);el.classList.toggle("on");renderCalls();return}
+  if(el.dataset.cat){const k=el.dataset.cat;state.cats.has(k)?state.cats.delete(k):state.cats.add(k);el.classList.toggle("on");renderCalls();return}
   if(el.dataset.level){const k=el.dataset.level;state.levels.has(k)?state.levels.delete(k):state.levels.add(k);el.classList.toggle("on");renderCalls();return}
   if(el.dataset.disc){const k=el.dataset.disc;state.discs.has(k)?state.discs.delete(k):state.discs.add(k);el.classList.toggle("on");renderCalls();return}
   if(el.dataset.notes){const ta=document.querySelector(`textarea[data-note="${CSS.escape(el.dataset.notes)}"]`);ta.hidden=!ta.hidden;if(!ta.hidden)ta.focus();return}
@@ -616,7 +717,7 @@ document.addEventListener("click",e=>{
 document.addEventListener("change",e=>{
   const el=e.target;
   if(el.dataset.status){setTrack(el.dataset.status,{status:el.value});renderAll();return}
-  if(["hideIgnored","hideFlagged","onlyNew","sort"].includes(el.id)){renderCalls();return}
+  if(["hideIgnored","hideFlagged","onlyNew","sort","fCountry","fFee","hideYoung"].includes(el.id)){renderCalls();return}
   if(el.id==="importFile"&&el.files[0]){
     el.files[0].text().then(txt=>{
       const d=JSON.parse(txt);if(d.app!=="ddb-artist-calls")throw 0;
