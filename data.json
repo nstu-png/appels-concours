@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T14:47:29+00:00",
+ "updated": "2026-12-08T06:18:03+00:00",
  "filterVersion": 4,
  "sources": [
   {
@@ -23,36 +23,6 @@
   }
  ],
  "items": [
-  {
-   "title": "Fiber Art Now : Faces + Figures",
-   "url": "https://fiberartnow.net/calls/",
-   "source": "Fiber Art Now",
-   "verified": "2026-12-03",
-   "deadline": "2026-12-07",
-   "type": "prize",
-   "disciplines": [
-    "textile"
-   ],
-   "level": "visibility",
-   "note_fr": "Appel d'un magazine américain d'art textile, du 1er novembre au 7 décembre 2026. Exposition au Springfield Museum of Art (Ohio), du 29 septembre 2028 au 6 mai 2029. Éligibilité internationale et frais : voir le règlement.",
-   "note_en": "Call by a US fiber art magazine, 1 November to 7 December 2026. Exhibition at Springfield Museum of Art (Ohio), 29 September 2028 to 6 May 2029. International eligibility and fee: see the prospectus.",
-   "opens": "2026-11-01",
-   "countries": [
-    "US"
-   ],
-   "categories": [
-    "textile",
-    "museum"
-   ],
-   "fee_fr": "Payant, montant indiqué dans le règlement (réduction pour les abonnés)",
-   "fee_en": "Fee charged, amount in the prospectus (discount for subscribers)",
-   "feeFree": false,
-   "id": "87c56c5509f3",
-   "curated": true,
-   "flags": [],
-   "score": 10,
-   "firstSeen": "2026-12-03"
-  },
   {
    "title": "Interwoven : résidences textiles 2027 (Irlande, Normandie, Brighton)",
    "url": "https://fabrica.org.uk/open-calls/interwoven-artist-residencies-open-call-for-artists",
@@ -183,8 +153,8 @@
    "curated": true,
    "flags": [],
    "score": 20,
-   "pageHash": "51a58e381ba389b816a2e82c75e6906fa651740f",
-   "pageChanged": null,
+   "pageHash": "bcd0ede05d6484bf30218ff6660503509dc934f3",
+   "pageChanged": "2026-12-08",
    "autoDeadline": null,
    "firstSeen": "2026-12-03"
   },
@@ -462,8 +432,8 @@
    "curated": true,
    "flags": [],
    "score": 30,
-   "pageHash": "09305a4b8da9a33376e7bae463830fc12cf5ab4c",
-   "pageChanged": "2026-12-07",
+   "pageHash": "bbd8d0be83219ae661dd736610785404e69e9643",
+   "pageChanged": "2026-12-08",
    "autoDeadline": null,
    "firstSeen": "2026-12-03"
   },
