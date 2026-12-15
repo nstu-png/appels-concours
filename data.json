@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T07:18:53+00:00",
+ "updated": "2026-12-15T06:57:36+00:00",
  "filterVersion": 4,
  "sources": [
   {
@@ -12,14 +12,15 @@
   {
    "name": "European Textile Network",
    "url": "https://etn-net.org/competitions.html",
-   "ok": true,
-   "count": 20
+   "ok": false,
+   "count": 0,
+   "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'etn-net.org'. (_ssl.c:1011)>"
   },
   {
    "name": "On the Move",
    "url": "https://on-the-move.org/news",
    "ok": true,
-   "count": 0
+   "count": 1
   }
  ],
  "items": [
@@ -103,6 +104,28 @@
     "textile"
    ],
    "firstSeen": "2026-12-07"
+  },
+  {
+   "id": "a91f0b215090",
+   "title": "St regis veniceartelier pop installation during venice architecture biennale 2027 italy",
+   "url": "https://on-the-move.org/news/st-regis-veniceartelier-pop-installation-during-venice-architecture-biennale-2027-italy",
+   "source": "On the Move",
+   "deadline": "2027-01-05",
+   "summary": "The St. Regis Venice and Artelier art consultancy invite architects, architectural studios, design studios and artists working with architecture to apply for a temporary pop-up installation at the St. Regis Venice. The installation will be open from start May 2027 to end November 2027. The organisers seek proposals…",
+   "level": "auto",
+   "type": "prize",
+   "disciplines": [
+    "painting"
+   ],
+   "flags": [],
+   "score": 9,
+   "countries": [
+    "IT"
+   ],
+   "categories": [
+    "biennial"
+   ],
+   "firstSeen": "2026-12-15"
   },
   {
    "id": "d00416d7951e",
@@ -432,8 +455,8 @@
    "curated": true,
    "flags": [],
    "score": 30,
-   "pageHash": "5deb70b8e6379125c5b849bf6698777989462906",
-   "pageChanged": "2026-12-14",
+   "pageHash": "2ef54c7c19b5579da14438a3020c76a82c7e224e",
+   "pageChanged": "2026-12-15",
    "autoDeadline": null,
    "firstSeen": "2026-12-03"
   },
