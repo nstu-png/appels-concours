@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T06:57:36+00:00",
+ "updated": "2026-12-16T05:54:59+00:00",
  "filterVersion": 4,
  "sources": [
   {
@@ -24,34 +24,6 @@
   }
  ],
  "items": [
-  {
-   "title": "Interwoven : résidences textiles 2027 (Irlande, Normandie, Brighton)",
-   "url": "https://fabrica.org.uk/open-calls/interwoven-artist-residencies-open-call-for-artists",
-   "source": "On the Move",
-   "verified": "2026-12-03",
-   "deadline": "2026-12-15",
-   "type": "residency",
-   "disciplines": [
-    "textile"
-   ],
-   "level": "solid",
-   "note_fr": "Résidence (pas un concours). Ouverte aux artistes basés notamment en France ou en Flandre (Bruxelles n'est pas citée : à vérifier avec l'atelier en Provence). Bourse de 2 000 EUR pour le mois et 500 EUR de production, voyage et logement couverts.",
-   "note_en": "Residency (not a competition). Open to artists based in France or Flanders among others (Brussels is not listed: check with the Provence studio). EUR 2,000 bursary for the month plus EUR 500 production, travel and accommodation covered.",
-   "countries": [
-    "FR",
-    "IE",
-    "GB"
-   ],
-   "categories": [
-    "residency",
-    "textile"
-   ],
-   "id": "56c6998c61ea",
-   "curated": true,
-   "flags": [],
-   "score": 20,
-   "firstSeen": "2026-12-03"
-  },
   {
    "title": "Textile Art Biennial BIEN 2027 (Slovénie)",
    "url": "https://on-the-move.org/news/textile-art-biennial-bien-2027-slovenia",
