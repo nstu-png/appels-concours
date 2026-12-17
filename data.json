@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-16T05:54:59+00:00",
+ "updated": "2026-12-17T05:56:12+00:00",
  "filterVersion": 4,
  "sources": [
   {
-   "name": "Liste de référence : 9/10 pages officielles relues",
+   "name": "Liste de référence : 10/10 pages officielles relues",
    "url": "",
    "ok": true,
    "count": 10,
-   "watched": 9
+   "watched": 10
   },
   {
    "name": "European Textile Network",
    "url": "https://etn-net.org/competitions.html",
-   "ok": false,
-   "count": 0,
-   "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'etn-net.org'. (_ssl.c:1011)>"
+   "ok": true,
+   "count": 20
   },
   {
    "name": "On the Move",
    "url": "https://on-the-move.org/news",
-   "ok": true,
-   "count": 1
+   "ok": false,
+   "count": 0,
+   "error": "mismatched tag: line 93, column 2"
   }
  ],
  "items": [
@@ -105,7 +105,7 @@
    "url": "https://etn-net.org/berichte/open-call-scythia-micro-textile-fibre-art-ivano-frankivsk-uadeadline-01-02-2027.html",
    "source": "European Textile Network",
    "deadline": "2027-02-01",
-   "summary": "Open Call: SCYTHIA Micro Textile & Fibre Art · Ivano-Frankivs'k, UA · Deadline: 01.02.2027 · competitions, exhibitions textile Ivano-Frankivs'k, UA",
+   "summary": "Open Call: SCYTHIA Micro Textile & Fibre Art · Ivano-Frankivs'k, UA · Deadline: 01.02.2027 · competitions| exhibitions textile Ivano-Frankivs'k, UA",
    "level": "auto",
    "type": "prize",
    "disciplines": [
@@ -267,10 +267,9 @@
    "curated": true,
    "flags": [],
    "score": 30,
-   "pageHash": null,
+   "pageHash": "f11a7152b458a19a28f42d6f6ce961a135e0011d",
    "pageChanged": null,
    "autoDeadline": null,
-   "watchError": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.",
    "firstSeen": "2026-12-03"
   },
   {
