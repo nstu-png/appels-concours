@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T05:49:43+00:00",
+ "updated": "2026-12-21T06:13:09+00:00",
  "filterVersion": 4,
  "sources": [
   {
@@ -266,8 +266,8 @@
    "curated": true,
    "flags": [],
    "score": 30,
-   "pageHash": "64591838b9f5234f6e74857554b060ea2fede391",
-   "pageChanged": "2026-12-20",
+   "pageHash": "21e800cde65071a8e924a65a3834e86826d3c9ef",
+   "pageChanged": "2026-12-21",
    "autoDeadline": null,
    "firstSeen": "2026-12-03"
   },
