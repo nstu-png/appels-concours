@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T06:13:09+00:00",
+ "updated": "2026-12-22T06:00:15+00:00",
  "filterVersion": 4,
  "sources": [
   {
@@ -23,35 +23,6 @@
   }
  ],
  "items": [
-  {
-   "title": "Textile Art Biennial BIEN 2027 (Slovénie)",
-   "url": "https://on-the-move.org/news/textile-art-biennial-bien-2027-slovenia",
-   "source": "On the Move",
-   "verified": "2026-12-03",
-   "deadline": "2026-12-21",
-   "type": "prize",
-   "disciplines": [
-    "textile"
-   ],
-   "level": "solid",
-   "note_fr": "Biennale internationale, thème « Traces of Grace ». Trois œuvres de moins de trois ans, dépôt en ligne uniquement. Prix principal : résidence de 4 semaines à Kranj (2028 ou 2029). Exposition du 29 mai au 14 août 2027. Frais de dossier : à vérifier.",
-   "note_en": "International biennial, theme \"Traces of Grace\". Three works under three years old, online submission only. Main award: 4-week residency in Kranj (2028 or 2029). Exhibition 29 May to 14 August 2027. Fee: to be checked.",
-   "countries": [
-    "SI"
-   ],
-   "categories": [
-    "biennial",
-    "textile"
-   ],
-   "ageNone": true,
-   "fee_fr": "Non précisé ; exonération pour les étudiants et les artistes en danger",
-   "fee_en": "Not stated; waived for students and artists at risk",
-   "id": "5e6a44532526",
-   "curated": true,
-   "flags": [],
-   "score": 20,
-   "firstSeen": "2026-12-03"
-  },
   {
    "id": "6fb163bceff3",
    "title": "G mamidakis foundation art prize 2027 greece",
@@ -425,8 +396,8 @@
    "curated": true,
    "flags": [],
    "score": 30,
-   "pageHash": "e6b76d55c9ac7768594a0388b6d980f6cdaa30bd",
-   "pageChanged": "2026-12-18",
+   "pageHash": "868b949f8c9c610bd4e1066661375ca877aa0d68",
+   "pageChanged": "2026-12-22",
    "autoDeadline": null,
    "firstSeen": "2026-12-03"
   },
