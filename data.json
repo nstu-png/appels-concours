@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-24T06:01:47+00:00",
+ "updated": "2026-12-25T06:05:28+00:00",
  "filterVersion": 4,
  "sources": [
   {
-   "name": "Liste de référence : 10/10 pages officielles relues",
+   "name": "Liste de référence : 9/10 pages officielles relues",
    "url": "",
    "ok": true,
    "count": 10,
-   "watched": 10
+   "watched": 9
   },
   {
    "name": "European Textile Network",
@@ -18,8 +18,9 @@
   {
    "name": "On the Move",
    "url": "https://on-the-move.org/news",
-   "ok": true,
-   "count": 0
+   "ok": false,
+   "count": 0,
+   "error": "mismatched tag: line 93, column 2"
   }
  ],
  "items": [
@@ -237,8 +238,8 @@
    "curated": true,
    "flags": [],
    "score": 30,
-   "pageHash": "6f8328f759fa9196e295bb527398d5983286b3b8",
-   "pageChanged": "2026-12-24",
+   "pageHash": "cdc02d667ad7c809747e2d46e92836a5671ee3f3",
+   "pageChanged": "2026-12-25",
    "autoDeadline": null,
    "firstSeen": "2026-12-03"
   },
@@ -273,8 +274,8 @@
    "curated": true,
    "flags": [],
    "score": 30,
-   "pageHash": "060b08a4edaa02fa8ce7091351869ef39dcf0de0",
-   "pageChanged": null,
+   "pageHash": "69c6c993c6688fd56bea57ac2b0a853ba1f4ae4f",
+   "pageChanged": "2026-12-25",
    "autoDeadline": null,
    "firstSeen": "2026-12-03"
   },
@@ -305,6 +306,7 @@
    "pageHash": "4360e054fac934deda8cc860233895fe7e0f0699",
    "pageChanged": null,
    "autoDeadline": null,
+   "watchError": "<urlopen error timed out>",
    "firstSeen": "2026-12-03"
   },
   {
