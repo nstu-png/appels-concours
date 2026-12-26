@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T06:05:28+00:00",
+ "updated": "2026-12-26T05:53:59+00:00",
  "filterVersion": 4,
  "sources": [
   {
@@ -18,9 +18,8 @@
   {
    "name": "On the Move",
    "url": "https://on-the-move.org/news",
-   "ok": false,
-   "count": 0,
-   "error": "mismatched tag: line 93, column 2"
+   "ok": true,
+   "count": 0
   }
  ],
  "items": [
@@ -238,8 +237,8 @@
    "curated": true,
    "flags": [],
    "score": 30,
-   "pageHash": "cdc02d667ad7c809747e2d46e92836a5671ee3f3",
-   "pageChanged": "2026-12-25",
+   "pageHash": "9ea306809cacfd28163b178dd4c9f8722b8438ed",
+   "pageChanged": "2026-12-26",
    "autoDeadline": null,
    "firstSeen": "2026-12-03"
   },
