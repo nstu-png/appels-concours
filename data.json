@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-26T05:53:59+00:00",
+ "updated": "2026-12-27T05:56:04+00:00",
  "filterVersion": 4,
  "sources": [
   {
-   "name": "Liste de référence : 9/10 pages officielles relues",
+   "name": "Liste de référence : 8/10 pages officielles relues",
    "url": "",
    "ok": true,
    "count": 10,
-   "watched": 9
+   "watched": 8
   },
   {
    "name": "European Textile Network",
@@ -240,6 +240,7 @@
    "pageHash": "9ea306809cacfd28163b178dd4c9f8722b8438ed",
    "pageChanged": "2026-12-26",
    "autoDeadline": null,
+   "watchError": "<urlopen error [Errno -3] Temporary failure in name resolution>",
    "firstSeen": "2026-12-03"
   },
   {
