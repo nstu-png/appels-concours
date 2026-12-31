@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T06:05:05+00:00",
+ "updated": "2026-12-31T06:06:26+00:00",
  "filterVersion": 4,
  "sources": [
   {
@@ -23,30 +23,6 @@
   }
  ],
  "items": [
-  {
-   "id": "6fb163bceff3",
-   "title": "G mamidakis foundation art prize 2027 greece",
-   "url": "https://on-the-move.org/news/g-mamidakis-foundation-art-prize-2027-greece",
-   "source": "On the Move",
-   "deadline": "2026-12-30",
-   "summary": "The G. & A. Mamidakis Foundation Art Prize supports contemporary artists by offering them the opportunity to create a new, site-specific artwork which will remain on permanent display in Agios Nikolaos, Crete, will become part of the Foundation’s art collection, and will join an important cultural heritage as well.…",
-   "level": "auto",
-   "type": "prize",
-   "disciplines": [
-    "painting",
-    "textile"
-   ],
-   "flags": [],
-   "score": 11,
-   "countries": [
-    "GR"
-   ],
-   "categories": [
-    "competition",
-    "textile"
-   ],
-   "firstSeen": "2026-12-07"
-  },
   {
    "id": "a91f0b215090",
    "title": "St regis veniceartelier pop installation during venice architecture biennale 2027 italy",
