@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T06:06:26+00:00",
+ "updated": "2027-01-01T06:09:41+00:00",
  "filterVersion": 4,
  "sources": [
   {
@@ -250,8 +250,8 @@
    "curated": true,
    "flags": [],
    "score": 30,
-   "pageHash": "69c6c993c6688fd56bea57ac2b0a853ba1f4ae4f",
-   "pageChanged": "2026-12-25",
+   "pageHash": "e5474b16dac5a8b2037fd0f8dda90c6b12b2b5e4",
+   "pageChanged": "2027-01-01",
    "autoDeadline": null,
    "firstSeen": "2026-12-03"
   },
@@ -341,8 +341,8 @@
    "curated": true,
    "flags": [],
    "score": 30,
-   "pageHash": "7d08eff53bc1db45b412ae9171f93df43354d3de",
-   "pageChanged": "2026-12-30",
+   "pageHash": "2640b30bc9cf97dff3e2a12f443d1bbca4a41a27",
+   "pageChanged": "2027-01-01",
    "autoDeadline": null,
    "firstSeen": "2026-12-03"
   },
